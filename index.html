@@ -3,32 +3,760 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <meta name="robots" content="noindex, nofollow">
 
-  <title>Portfolio | Web制作・運用実績</title>
-  <link rel="stylesheet" href="./assets/css/style.css">
+  <title>Portfolio | Web Production & Operation</title>
+
+  <meta
+    name="description"
+    content="Webサイト制作・更新、バナー制作、コンテンツ運用などの実務経験をまとめたポートフォリオです。"
+  >
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+JP:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+ <link rel="stylesheet" href="./assets/css/style.css">
 </head>
 
 <body>
-  <header>
-    <h1>PORTFOLIO</h1>
-    <p>Webサイト制作・更新・画像制作の実績を掲載しています。</p>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="./" class="header__logo">
+        Mana Portfolio
+      </a>
+
+      <nav class="header__nav" aria-label="メインナビゲーション">
+        <ul class="header__list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#works">Works</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section>
-      <h2>About</h2>
-      <p>
-        Webサイト制作、サイト更新、バナー制作、
-        コンテンツ入稿などの実務経験があります。
-      </p>
+
+<!-- Hero -->
+<section class="hero" aria-label="ポートフォリオのメインビジュアル">
+  <div class="hero__inner">
+    <p class="hero__sub">
+      Web Production &amp; Operation
+    </p>
+
+    <h1 class="hero__title">
+      PORTFOLIO
+    </h1>
+
+    <p class="hero__year">
+      2026
+    </p>
+  </div>
+
+  <a href="#about" class="hero__scroll">
+    <span>Scroll</span>
+  </a>
+</section>
+
+    <!-- About -->
+    <section id="about" class="section section--gray">
+      <div class="container">
+
+        <div class="section-header">
+          <div>
+            <p class="section-header__number">02</p>
+            <p class="section-header__en">About</p>
+          </div>
+
+          <h2 class="section-header__title">
+            私について
+          </h2>
+        </div>
+
+        <div class="about">
+          <div class="about__lead">
+            <p>
+              制作だけでなく、更新や運用まで。<br>
+              日々の業務を丁寧に支えます。
+            </p>
+          </div>
+
+          <div class="about__body">
+            <p>
+              Web制作会社や広告関連業務において、Webサイト制作・更新、
+              バナー制作、コンテンツ入稿などを経験してきました。
+            </p>
+
+            <p>
+              デザインの見た目だけではなく、情報を分かりやすく整理すること、
+              修正内容や期限を確認しながら、正確に進めることを大切にしています。
+            </p>
+
+            <p>
+              今後は事務・運用業務を中心に、必要に応じてWebサイトの更新や
+              画像制作にも携われる仕事を希望しています。
+            </p>
+          </div>
+        </div>
+
+        <dl class="profile-list">
+          <div class="profile-list__item">
+            <dt>Experience</dt>
+            <dd>Web制作・更新・バナー制作・記事入稿</dd>
+          </div>
+
+          <div class="profile-list__item">
+            <dt>Strength</dt>
+            <dd>情報整理・細かな修正・正確な進行</dd>
+          </div>
+
+          <div class="profile-list__item">
+            <dt>Work Style</dt>
+            <dd>事務・運用を中心に、一部Web制作にも対応</dd>
+          </div>
+        </dl>
+
+      </div>
     </section>
 
-    <section>
-      <h2>Works</h2>
-      <p>制作実績は現在準備中です。</p>
+<!-- Works -->
+<section id="works" class="section section--white">
+  <div class="container">
+
+    <div class="section-header">
+      <div>
+        <p class="section-header__number">03</p>
+        <p class="section-header__en">Professional Experience</p>
+      </div>
+
+      <h2 class="section-header__title">
+        実務経験
+      </h2>
+    </div>
+
+    <div class="experience-list">
+
+      <!-- 医療機関Webサイト制作 -->
+      <article class="experience-card">
+
+        <button
+          type="button"
+          class="experience-card__trigger"
+          aria-expanded="false"
+          aria-controls="medical-website-detail"
+        >
+
+          <!-- サムネイル部分 -->
+          <span class="experience-card__visual">
+            <span class="experience-card__eyebrow">
+              Professional Experience
+            </span>
+
+            <span class="experience-card__visual-title">
+              MEDICAL<br>
+              WEBSITE
+            </span>
+
+            <span class="experience-card__project-count">
+              3 PROJECTS
+            </span>
+          </span>
+
+          <!-- 案件概要 -->
+          <span class="experience-card__summary">
+            <span class="experience-card__category">
+              Web Production
+            </span>
+
+            <span class="experience-card__title">
+              医療機関Webサイト制作
+            </span>
+
+            <span class="experience-card__description">
+              医療機関の新規Webサイト制作を計3案件担当。
+              サイト構成や本文作成から、デザイン、コーディング、
+              修正、公開まで一連の工程に対応しました。
+            </span>
+
+            <span class="experience-card__tags">
+              <span>構成設計</span>
+              <span>本文作成</span>
+              <span>Webデザイン</span>
+              <span>HTML / CSS</span>
+            </span>
+          </span>
+
+          <!-- 開閉ボタン -->
+          <span class="experience-card__action">
+            <span class="experience-card__action-text">
+              詳細を見る
+            </span>
+
+            <span
+              class="experience-card__icon"
+              aria-hidden="true"
+            ></span>
+          </span>
+
+        </button>
+
+        <!-- 開閉される詳細部分 -->
+        <div
+          id="medical-website-detail"
+          class="experience-card__panel"
+          aria-hidden="true"
+        >
+          <div class="experience-card__panel-inner">
+
+            <div class="experience-detail">
+
+              <div class="experience-detail__intro">
+                <p class="experience-detail__label">
+                  Project Overview
+                </p>
+
+                <h3>
+                  構成・本文作成から公開まで、<br>
+                  Web制作を一貫して担当
+                </h3>
+
+                <p>
+                  制作会社在籍時に、医療機関の新規Webサイト制作を
+                  計3案件担当しました。
+                </p>
+
+                <p>
+                  提供された資料やクライアントの要望をもとに、
+                  サイト全体のページ構成を考え、
+                  各ページの本文作成からWebデザイン、
+                  HTML・CSSコーディング、修正対応、
+                  公開作業まで一連の制作工程に対応しました。
+                </p>
+              </div>
+
+              <div class="experience-detail__content">
+
+                <section class="experience-detail__section">
+                  <h4>担当範囲</h4>
+
+                  <ul class="experience-detail__list">
+                    <li>サイト全体のページ構成</li>
+                    <li>各ページの見出し・本文作成</li>
+                    <li>Webデザイン</li>
+                    <li>掲載画像の選定・加工</li>
+                    <li>HTML・CSSコーディング</li>
+                    <li>レスポンシブ対応</li>
+                    <li>クライアントからの修正対応</li>
+                    <li>公開前の文章・リンク・表示確認</li>
+                    <li>Webサイトの公開作業</li>
+                  </ul>
+                </section>
+
+                <section class="experience-detail__section">
+                  <h4>制作時に意識したこと</h4>
+
+                  <p>
+                    医療に関する専門的な情報を、
+                    患者様にも理解しやすい内容にするため、
+                    必要な情報を整理しながら、
+                    見出しや文章の順番を設計しました。
+                  </p>
+
+                  <p>
+                    診療内容を説明するだけでなく、
+                    医院の特徴や患者様が知りたい情報が
+                    自然に伝わる構成と文章を意識しています。
+                  </p>
+                </section>
+
+                <section class="experience-detail__section">
+                  <h4>修正・進行対応</h4>
+
+                  <p>
+                    制作途中の追加要望や変更についても、
+                    内容と優先順位を確認しながら対応しました。
+                  </p>
+
+                  <p>
+                    一部分だけを修正するのではなく、
+                    サイト全体の文章やデザインとの整合性を確認し、
+                    情報の抜け漏れや表示崩れが起きないよう
+                    注意して進めました。
+                  </p>
+                </section>
+
+                <dl class="experience-detail__data">
+                  <div>
+                    <dt>案件数</dt>
+                    <dd>新規Webサイト制作 3案件</dd>
+                  </div>
+
+                  <div>
+                    <dt>使用技術</dt>
+                    <dd>HTML / CSS / JavaScript</dd>
+                  </div>
+
+                  <div>
+                    <dt>制作区分</dt>
+                    <dd>制作会社在籍時の担当案件</dd>
+                  </div>
+                </dl>
+
+              </div>
+
+            </div>
+
+            <p class="experience-detail__notice">
+              ※守秘義務および権利保護のため、
+              医院名・URL・実際のサイト画面は非公開としています。
+            </p>
+
+          </div>
+        </div>
+
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- Skills & Experience -->
+<section id="skills" class="section section--dark skills-section">
+  <div class="container">
+
+    <div class="section-header section-header--light">
+      <div>
+        <p class="section-header__number">04</p>
+        <p class="section-header__en">Skills &amp; Experience</p>
+      </div>
+
+      <h2 class="section-header__title">
+        対応可能な業務・実務経験
+      </h2>
+    </div>
+
+    <div class="skills-intro">
+      <p class="skills-intro__lead">
+        Webサイトの
+        <span class="marker">構成・本文作成</span>
+        から、デザイン、コーディング、
+        WordPressへの実装、公開後の運用まで経験しています。
+      </p>
+
+      <p class="skills-intro__text">
+        SEOやアクセス解析についても、専門業務としてではなく、
+        Webサイトの制作・運用に付随する実務として対応してきました。
+      </p>
+    </div>
+
+    <div class="capabilities">
+
+      <!-- 01 -->
+      <article class="capability-card">
+        <p class="capability-card__number">01</p>
+
+        <div class="capability-card__content">
+          <p class="capability-card__en">
+            Web Production
+          </p>
+
+          <h3 class="capability-card__title">
+            Webサイト制作・更新
+          </h3>
+
+          <p class="capability-card__text">
+            サイト全体のページ構成や本文作成から、
+            Figmaを使用したデザインカンプ作成、
+            <strong>HTML・CSSによるコーディング</strong>、
+            レスポンシブ対応、修正、公開まで
+            一連の制作工程を経験しています。
+          </p>
+
+          <ul class="capability-card__keywords">
+            <li>構成設計</li>
+            <li>本文作成</li>
+            <li>デザイン</li>
+            <li>コーディング</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 02 -->
+      <article class="capability-card">
+        <p class="capability-card__number">02</p>
+
+        <div class="capability-card__content">
+          <p class="capability-card__en">
+            WordPress
+          </p>
+
+          <h3 class="capability-card__title">
+            WordPress構築・運用
+          </h3>
+
+          <p class="capability-card__text">
+            WordPressを使用したWebサイト制作・更新を経験しています。
+            ノーコードでの制作だけではなく、
+            <span class="marker">WordPress上でコードを使用</span>
+            してページを構築・調整していました。
+          </p>
+
+          <p class="capability-card__note">
+            記事投稿、固定ページ作成、画像・リンク設定、
+            公開前確認に加え、Brizyなどのページビルダーも操作できます。
+          </p>
+        </div>
+      </article>
+
+      <!-- 03 -->
+      <article class="capability-card">
+        <p class="capability-card__number">03</p>
+
+        <div class="capability-card__content">
+          <p class="capability-card__en">
+            Design
+          </p>
+
+          <h3 class="capability-card__title">
+            Webデザイン・画像制作
+          </h3>
+
+          <p class="capability-card__text">
+            Figmaを使用したPC・スマートフォン版の
+            デザインカンプ作成に対応できます。
+            PhotoshopやCanvaを使用した
+            <strong>バナー制作、画像加工、文字入れ、リサイズ</strong>
+            も経験しています。
+          </p>
+
+          <p class="capability-card__note">
+            見た目だけでなく、情報の優先順位や
+            文字の視認性を意識して制作しています。
+          </p>
+        </div>
+      </article>
+
+      <!-- 04 -->
+      <article class="capability-card">
+        <p class="capability-card__number">04</p>
+
+        <div class="capability-card__content">
+          <p class="capability-card__en">
+            Content &amp; SEO
+          </p>
+
+          <h3 class="capability-card__title">
+            コンテンツ制作・SEO運用
+          </h3>
+
+          <p class="capability-card__text">
+            Webサイト運用の一環として、
+            SEOを意識したコラムやページコンテンツを
+            <span class="marker">月15件程度</span>
+            制作・投稿していました。
+          </p>
+
+          <p class="capability-card__text">
+            医院が強化したい診療科目や検索順位を確認し、
+            GRCやAhrefsを使用して
+            キーワード順位、検索ボリューム、
+            ロングテールキーワードを調査。
+            テーマ選定、見出し構成、本文作成、
+            WordPressへの投稿まで一貫して対応しました。
+          </p>
+        </div>
+      </article>
+
+      <!-- 05 -->
+      <article class="capability-card">
+        <p class="capability-card__number">05</p>
+
+        <div class="capability-card__content">
+          <p class="capability-card__en">
+            Analytics
+          </p>
+
+          <h3 class="capability-card__title">
+            アクセス解析・改善
+          </h3>
+
+          <p class="capability-card__text">
+            Google Search ConsoleやGA4を使用し、
+            検索状況やアクセスデータを確認した経験があります。
+          </p>
+
+          <p class="capability-card__note">
+            順位が伸びていないキーワードや
+            改善が必要なページを調査し、
+            次回のコンテンツ企画や既存ページの改善に活用しました。
+          </p>
+        </div>
+      </article>
+
+      <!-- 06 -->
+      <article class="capability-card">
+        <p class="capability-card__number">06</p>
+
+        <div class="capability-card__content">
+          <p class="capability-card__en">
+            Generative AI
+          </p>
+
+          <h3 class="capability-card__title">
+            生成AIを活用した制作
+          </h3>
+
+          <p class="capability-card__text">
+            生成AIを、ページ構成案、見出し・本文案、
+            デザインの方向性検討、画像素材作成、
+            <span class="marker">HTML・CSSのコーディング補助</span>
+            に活用していました。
+          </p>
+
+          <p class="capability-card__note">
+            出力をそのまま使用せず、目的やサイト全体の構成に合わせて
+            内容を調整し、表示や文章を確認したうえで実装しています。
+          </p>
+        </div>
+      </article>
+
+      <!-- 07 -->
+      <article class="capability-card">
+        <p class="capability-card__number">07</p>
+
+        <div class="capability-card__content">
+          <p class="capability-card__en">
+            Office &amp; Documentation
+          </p>
+
+          <h3 class="capability-card__title">
+            資料作成・事務業務
+          </h3>
+
+          <p class="capability-card__text">
+            Excel、Word、PowerPointを使用した
+            資料作成、情報整理、文書作成に対応できます。
+          </p>
+
+          <p class="capability-card__note">
+            Web制作・運用業務でも、修正内容や進行状況を整理し、
+            抜け漏れなく対応することを意識しています。
+          </p>
+        </div>
+      </article>
+
+      <!-- SNS運用 -->
+<article class="capability-card">
+  <p class="capability-card__number">08</p>
+
+  <div class="capability-card__content">
+    <p class="capability-card__en">
+      Social Media
+    </p>
+
+    <h3 class="capability-card__title">
+      SNS運用・投稿コンテンツ制作
+    </h3>
+
+    <p class="capability-card__text">
+      自社ECサイトのXアカウント運用において、
+      <span class="marker">
+        販促投稿の企画から投稿、効果測定まで
+      </span>
+      担当しました。
+    </p>
+
+    <p class="capability-card__text">
+      ブランドの雰囲気を意識した投稿文の作成、
+      Canvaを使用したバナー画像の制作、
+      プレゼントキャンペーンの実施などを経験しています。
+    </p>
+
+    <p class="capability-card__note">
+      投稿後はエンゲージメントを計測し、
+      結果をまとめた報告資料も作成していました。
+    </p>
+
+    <ul class="capability-card__keywords">
+      <li>投稿企画</li>
+      <li>投稿文作成</li>
+      <li>Canva</li>
+      <li>キャンペーン運用</li>
+      <li>効果測定</li>
+    </ul>
+  </div>
+</article>
+
+    </div>
+
+    <!-- 使用ツール -->
+    <div class="tools-area">
+      <div class="tools-area__heading">
+        <p class="tools-area__en">Tools</p>
+
+        <h3 class="tools-area__title">
+          使用経験のあるツール
+        </h3>
+
+        <p class="tools-area__description">
+          制作・運用・分析など、業務の目的に合わせて
+          複数のツールを使用してきました。
+        </p>
+      </div>
+
+      <div class="tool-groups">
+
+        <div class="tool-group">
+          <p class="tool-group__label">
+            Design
+          </p>
+
+          <ul class="tool-group__list">
+            <li>Figma</li>
+            <li>Photoshop</li>
+            <li>Canva</li>
+          </ul>
+        </div>
+
+        <div class="tool-group">
+          <p class="tool-group__label">
+            Coding / CMS
+          </p>
+
+          <ul class="tool-group__list">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>WordPress</li>
+            <li>Brizy</li>
+            <li>GitHub Pages</li>
+          </ul>
+        </div>
+
+        <div class="tool-group">
+          <p class="tool-group__label">
+            Content / Analytics
+          </p>
+
+          <ul class="tool-group__list">
+            <li>Google Search Console</li>
+            <li>Google Analytics 4</li>
+            <li>GRC</li>
+            <li>Ahrefs</li>
+          </ul>
+        </div>
+
+        <div class="tool-group">
+          <p class="tool-group__label">
+            AI
+          </p>
+
+          <ul class="tool-group__list">
+            <li>ChatGPT</li>
+            <li>画像生成AI</li>
+          </ul>
+        </div>
+
+        <div class="tool-group">
+          <p class="tool-group__label">
+            Office
+          </p>
+
+          <ul class="tool-group__list">
+            <li>Excel</li>
+            <li>Word</li>
+            <li>PowerPoint</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+    <!-- Contact -->
+    <section id="contact" class="section section--contact">
+      <div class="container">
+
+        <div class="contact">
+          <p class="contact__number">05</p>
+
+          <p class="contact__en">
+            Contact
+          </p>
+
+          <h2 class="contact__title">
+            Thank you for viewing.
+          </h2>
+
+          <p class="contact__text">
+            ポートフォリオをご覧いただき、ありがとうございます。
+          </p>
+
+          <a
+            href="mailto:sample@example.com"
+            class="contact__mail"
+          >
+            sample@example.com
+          </a>
+        </div>
+
+      </div>
     </section>
+
   </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p>Mana Portfolio</p>
+      <p>&copy; 2026</p>
+    </div>
+  </footer>
+
+  <script>
+  const experienceCards =
+    document.querySelectorAll(".experience-card");
+
+  experienceCards.forEach((card) => {
+    const trigger =
+      card.querySelector(".experience-card__trigger");
+
+    const panel =
+      card.querySelector(".experience-card__panel");
+
+    const actionText =
+      card.querySelector(
+        ".experience-card__action-text"
+      );
+
+    trigger.addEventListener("click", () => {
+      const isOpen =
+        card.classList.toggle("is-open");
+
+      trigger.setAttribute(
+        "aria-expanded",
+        String(isOpen)
+      );
+
+      panel.setAttribute(
+        "aria-hidden",
+        String(!isOpen)
+      );
+
+      actionText.textContent =
+        isOpen ? "閉じる" : "詳細を見る";
+    });
+  });
+</script>
+
 </body>
 </html>
