@@ -2149,8 +2149,6 @@ color: #806b2c;
   }
 
 
-  /* PCの下線ホバーはSPでは不要 */
-
   .header__list a::after {
     display: none;
   }
