@@ -5,8 +5,13 @@
   --light-gray: #f1f1ef;
   --gray: #d8d8d5;
   --medium-gray: #8a8a86;
-  --dark-gray: #2e2e2d;
-  --black: #1d1d1c;
+  --dark-gray: #3f3b35;
+  --black: #37332e;
+
+  --accent-yellow: #f0d978;
+  --accent-gold: #c9a94e;
+  --accent-deep: #806b2c;
+  --accent-soft: #f7efc2;
 
   --border-light: rgba(29, 29, 28, 0.18);
   --border-dark: rgba(255, 255, 255, 0.22);
@@ -147,7 +152,13 @@ textarea {
 .header__list a:hover::after {
   width: 100%;
 }
+.header__nav-ja {
+  display: none;
+}
 
+.menu-button {
+  display: none;
+}
 /* --------------------
   Hero
 -------------------- */
@@ -219,19 +230,46 @@ textarea {
 
 .hero__title {
   margin-bottom: 25px;
-  color: #292928;
+
+  color: transparent;
+
+  background:
+    linear-gradient(
+      110deg,
+      #292928 0%,
+      #514831 25%,
+      #806b2c 42%,
+      #c9a94e 55%,
+      #806b2c 68%,
+      #3b382f 82%,
+      #292928 100%
+    );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
   font-family: var(--font-en);
   font-size: clamp(44px, 12.5vw, 168px);
   font-weight: 400;
   line-height: 0.9;
   letter-spacing: 0.08em;
   white-space: nowrap;
-  text-shadow: 0 1px 18px rgba(255, 255, 255, 0.35);
+
+  filter:
+    drop-shadow(
+      0 1px 8px
+      rgba(255, 255, 255, 0.32)
+    );
+
   opacity: 0;
+
   animation:
-    hero-title-show 1.4s
+    hero-title-show
+    1.4s
     cubic-bezier(0.22, 1, 0.36, 1)
-    0.3s forwards;
+    0.3s
+    forwards;
 }
 
 .hero__year {
@@ -390,49 +428,636 @@ textarea {
   About
 -------------------- */
 
-.about {
+.about-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+
+/* --------------------
+  背景装飾
+-------------------- */
+
+/* 右上の大きな薄いABOUT */
+
+.about-section::before {
+  position: absolute;
+  top: 135px;
+  right: -25px;
+  z-index: -1;
+
+  color: rgba(29, 29, 28, 0.035);
+
+  content: "ABOUT";
+
+  font-family: var(--font-en);
+  font-size: clamp(130px, 20vw, 300px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+
+  pointer-events: none;
+}
+
+
+/* 左下のドット */
+
+.about-section::after {
+  position: absolute;
+  bottom: 80px;
+  left: -30px;
+  z-index: -1;
+
+  width: 260px;
+  height: 260px;
+
+  background-image:
+    radial-gradient(
+      rgba(185, 154, 61, 0.18) 1.3px,
+      transparent 1.3px
+    );
+
+  background-size: 13px 13px;
+
+  content: "";
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+
+.about-section__inner {
+  position: relative;
+}
+
+
+/* 背景の円 */
+
+.about-section__circle {
+  position: absolute;
+  z-index: -1;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+
+/* 左上の淡い黄色 */
+
+.about-section__circle--01 {
+  top: 145px;
+  left: -120px;
+
+  width: 330px;
+  height: 330px;
+
+  background:
+    rgba(240, 217, 120, 0.2);
+}
+
+
+/* 右側の輪郭だけの円 */
+
+.about-section__circle--02 {
+  top: 440px;
+  right: -115px;
+
+  width: 230px;
+  height: 230px;
+
+  border:
+    1px solid
+    rgba(201, 169, 78, 0.25);
+}
+
+
+/* --------------------
+  Section Header
+-------------------- */
+
+.about-section__header {
+  position: relative;
+}
+
+
+/* 見出し下のゴールドアクセント */
+
+.about-section__header::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+
+  width: 120px;
+  height: 3px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #c9a94e 0%,
+      #f0d978 100%
+    );
+
+  content: "";
+}
+
+
+/* --------------------
+  Profile Main
+-------------------- */
+
+.about-profile {
+  position: relative;
+
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 120px;
+  grid-template-columns:
+    minmax(260px, 360px)
+    minmax(0, 1fr);
+
+  gap: clamp(65px, 8vw, 120px);
+
+  align-items: center;
+
   margin-bottom: 100px;
 }
 
-.about__lead p {
-  margin-bottom: 0;
-  font-size: clamp(27px, 3vw, 41px);
-  line-height: 1.8;
+
+/* イラストと文章の間の細線 */
+
+.about-profile::before {
+  position: absolute;
+  top: 5%;
+  bottom: 5%;
+  left: calc(360px + 4vw);
+
+  width: 1px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(201, 169, 78, 0.25) 15%,
+      rgba(29, 29, 28, 0.12) 50%,
+      rgba(201, 169, 78, 0.25) 85%,
+      transparent 100%
+    );
+
+  content: "";
 }
 
-.about__body p {
-  margin-bottom: 28px;
+
+/* --------------------
+  Profile Illustration
+-------------------- */
+
+.about-profile__visual {
+  position: relative;
 }
 
-.about__body p:last-child {
-  margin-bottom: 0;
+
+/* イラストの少しずれた外円 */
+
+.about-profile__visual::before {
+  position: absolute;
+  top: 20px;
+  left: -18px;
+  z-index: -1;
+
+  width: 100%;
+  aspect-ratio: 1;
+
+  border:
+    1px solid
+    rgba(201, 169, 78, 0.36);
+
+  border-radius: 50%;
+
+  content: "";
 }
 
-.profile-list {
-  margin-bottom: 0;
-  border-top: 1px solid var(--border-light);
+
+/* 右上の小さい黄色円 */
+
+.about-profile__visual::after {
+  position: absolute;
+  top: -25px;
+  right: 9px;
+  z-index: -1;
+
+  width: 82px;
+  height: 82px;
+
+  background:
+    rgba(240, 217, 120, 0.5);
+
+  border-radius: 50%;
+
+  content: "";
 }
 
-.profile-list__item {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  padding: 26px 0;
-  border-bottom: 1px solid var(--border-light);
+
+/* アイコン */
+
+.about-profile__image-wrap {
+  position: relative;
+
+  overflow: hidden;
+
+  width: 100%;
+  aspect-ratio: 1;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f8f6ed 0%,
+      #f0e7bd 100%
+    );
+
+  border-radius: 50%;
+
+  box-shadow:
+    0 18px 45px
+    rgba(53, 50, 45, 0.1);
 }
 
-.profile-list dt {
+
+.about-profile__image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+
+/* イラスト下 */
+
+.about-profile__name {
+  margin:
+    24px
+    0
+    0;
+
+  color: #77736a;
+
   font-family: var(--font-en);
-  font-size: 19px;
-  letter-spacing: 0.06em;
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+  text-align: center;
 }
 
-.profile-list dd {
+
+.about-profile__name span {
+  color: var(--black);
+  font-weight: 600;
+}
+
+
+/* --------------------
+  Profile Content
+-------------------- */
+
+.about-profile__content {
+  position: relative;
+
+  max-width: 668px;
+
+  padding:
+    25px
+    0;
+}
+
+
+/* PROFILE */
+
+.about-profile__label {
+  display: inline-block;
+
+  margin-bottom: 19px;
+
+  color: #9a7e2f;
+
+  font-family: var(--font-en);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.18em;
+}
+
+
+/* --------------------
+  Main Copy
+-------------------- */
+
+.about-profile__lead {
+  margin-bottom: 40px;
+
+  color: #343334;
+
+  font-size:
+    clamp(29px, 3.4vw, 39px);
+
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: 0.05em;
+}
+
+
+.about-profile__lead strong {
+  color: #2c2b28;
+  font-weight: 600;
+}
+
+
+/* 「更新や運用」 */
+
+.about-profile__accent {
+  position: relative;
+  z-index: 0;
+
+  color: #806b2c;
+
+  font-weight: 600;
+}
+
+
+/* 黄色マーカー */
+
+.about-profile__accent::after {
+  position: absolute;
+  right: -0.08em;
+  bottom: 0.13em;
+  left: -0.08em;
+  z-index: -1;
+
+  height: 0.34em;
+
+  background:
+    rgba(240, 217, 120, 0.6);
+
+  content: "";
+
+  transform:
+    skewX(-8deg);
+}
+
+
+/* --------------------
+  Profile Body
+-------------------- */
+
+.about-profile__body {
+  position: relative;
+
+  padding-left: 28px;
+}
+
+
+/* 左側の細いゴールド線 */
+
+.about-profile__body::before {
+  position: absolute;
+  top: 7px;
+  bottom: 7px;
+  left: 0;
+
+  width: 1px;
+
+  background:
+    linear-gradient(
+      to bottom,
+      #c9a94e 0%,
+      rgba(201, 169, 78, 0.12) 100%
+    );
+
+  content: "";
+}
+
+
+.about-profile__body p {
+  margin:
+    0
+    0
+    24px;
+
+  color: #565456;
+
+  font-size: 14px;
+  line-height: 2.15;
+}
+
+
+.about-profile__body p:last-child {
   margin-bottom: 0;
 }
 
+
+.about-profile__body strong {
+  color: #302e2a;
+
+  font-weight: 600;
+}
+
+
+/* 文中マーカー */
+
+.about-profile__highlight {
+  position: relative;
+  z-index: 0;
+
+  color: #48443a;
+
+  font-weight: 500;
+}
+
+
+.about-profile__highlight::before {
+  position: absolute;
+  right: -0.05em;
+  bottom: 0.1em;
+  left: -0.05em;
+  z-index: -1;
+
+  height: 0.45em;
+
+  background:
+    rgba(245, 225, 137, 0.62);
+
+  content: "";
+}
+
+
+/* --------------------
+  Profile Cards
+-------------------- */
+
+.profile-list--cards {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: 1px;
+
+  margin: 0;
+
+  background:
+    rgba(29, 29, 28, 0.14);
+
+  border: 0;
+}
+
+
+.profile-list--cards
+.profile-list__item {
+  position: relative;
+
+  display: block;
+
+  min-height: 210px;
+
+  padding:
+    35px
+    32px;
+
+  overflow: hidden;
+
+  background:
+    rgba(255, 255, 255, 0.82);
+
+  border: 0;
+
+  transition:
+    transform 0.35s ease,
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+
+/* カード背景の巨大数字 */
+
+.profile-list--cards
+.profile-list__item::after {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+
+  color:
+    rgba(176, 145, 57, 0.08);
+
+  content:
+    attr(data-number);
+
+  font-family: var(--font-en);
+  font-size: 110px;
+  line-height: 1;
+
+  pointer-events: none;
+}
+
+
+/* ホバー */
+
+.profile-list--cards
+.profile-list__item:hover {
+  z-index: 1;
+
+  background:
+    rgba(255, 255, 255, 0.97);
+
+  box-shadow:
+    0 15px 35px
+    rgba(65, 58, 36, 0.08);
+
+  transform:
+    translateY(-5px);
+}
+
+
+/* カード上部の黄色ライン */
+
+.profile-list--cards
+.profile-list__item::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 0;
+  height: 3px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #c9a94e,
+      #f0d978
+    );
+
+  content: "";
+
+  transition:
+    width 0.4s ease;
+}
+
+
+.profile-list--cards
+.profile-list__item:hover::before {
+  width: 100%;
+}
+
+
+/* 項目名 */
+
+.profile-list--cards dt {
+  position: relative;
+  z-index: 1;
+
+  margin-bottom: 25px;
+
+color: #806b2c;
+
+  font-family: var(--font-en);
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.07em;
+}
+
+
+/* 01 / 02 / 03 */
+
+.profile-list__number {
+  display: block;
+
+  margin-bottom: 11px;
+
+  color: #a98b35;
+
+  font-size: 13px;
+  letter-spacing: 0.15em;
+}
+
+
+/* 説明 */
+
+.profile-list--cards dd {
+  position: relative;
+  z-index: 1;
+
+  margin: 0;
+
+  color: #64615b;
+
+  font-size: 13px;
+  line-height: 2;
+}
+
+
+.profile-list--cards dd strong {
+  color: #37342c;
+
+  font-weight: 600;
+}
 /* --------------------
   Works
 -------------------- */
@@ -635,7 +1260,7 @@ textarea {
 .skills-intro__lead {
   margin-bottom: 0;
   color: var(--white);
-  font-size: clamp(25px, 3.2vw, 43px);
+  font-size: clamp(25px, 3.2vw, 29px);
   font-weight: 400;
   line-height: 1.9;
   letter-spacing: 0.05em;
@@ -654,20 +1279,9 @@ textarea {
   position: relative;
   z-index: 0;
   display: inline;
-  color: inherit;
-  font-weight: 600;
-}
 
-.marker::before {
-  position: absolute;
-  right: -0.08em;
-  bottom: 0.14em;
-  left: -0.08em;
-  z-index: -1;
-  height: 0.42em;
-  background: rgba(245, 225, 137, 0.72);
-  content: "";
-  transform: skewX(-7deg);
+  color: #f6e7a1;
+  font-weight: 600;
 }
 
 /* 業務一覧 */
@@ -684,7 +1298,7 @@ textarea {
   grid-template-columns: 70px 1fr;
   gap: 28px;
   min-height: 430px;
-  padding: 55px 50px 60px 0;
+  padding: 55px 37px 60px 0;
   border-bottom: 1px solid var(--border-dark);
 }
 
@@ -864,6 +1478,188 @@ textarea {
 }
 
 /* --------------------
+  Certifications
+-------------------- */
+
+.certifications-area {
+  position: relative;
+
+  display: grid;
+  grid-template-columns:
+    0.75fr
+    1.25fr;
+
+  gap: 100px;
+
+  margin-top: 120px;
+  padding-top: 80px;
+
+  border-top:
+    1px solid
+    var(--border-dark);
+}
+
+
+/* 左側 */
+
+.certifications-area__en {
+  margin-bottom: 8px;
+
+  color: var(--accent-gold);
+
+  font-family: var(--font-en);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+}
+
+
+.certifications-area__title {
+  margin-bottom: 25px;
+
+  color: var(--white);
+
+  font-size:
+    clamp(26px, 3vw, 40px);
+
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+
+.certifications-area__description {
+  max-width: 430px;
+  margin-bottom: 0;
+
+  color: #b8b8b5;
+
+  font-size: 14px;
+  line-height: 2;
+}
+
+
+/* --------------------
+  資格一覧
+-------------------- */
+
+.certification-list {
+  border-top:
+    1px solid
+    var(--border-dark);
+}
+
+
+.certification-item {
+  position: relative;
+
+  display: grid;
+  grid-template-columns:
+    55px
+    1fr;
+
+  gap: 22px;
+
+  padding:
+    26px
+    0;
+
+  border-bottom:
+    1px solid
+    var(--border-dark);
+
+  transition:
+    padding-left 0.3s ease;
+}
+
+
+/* ホバー時の黄色ライン */
+
+.certification-item::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+
+  width: 2px;
+
+  background:
+    var(--accent-yellow);
+
+  content: "";
+
+  opacity: 0;
+
+  transition:
+    opacity 0.3s ease;
+}
+
+
+.certification-item:hover {
+  padding-left: 14px;
+}
+
+
+.certification-item:hover::before {
+  opacity: 1;
+}
+
+
+/* 番号 */
+
+.certification-item__number {
+  color: var(--accent-gold);
+
+  font-family: var(--font-en);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+}
+
+
+/* カテゴリー */
+
+.certification-item__category {
+  margin-bottom: 5px;
+
+  color: #aaa9a5;
+
+  font-family: var(--font-en);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+
+/* 資格名 */
+
+.certification-item__name {
+  margin-bottom: 5px;
+
+  color: #eeeeea;
+
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+
+.certification-item__name strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+
+/* 取得日 */
+
+.certification-item__date {
+  margin-bottom: 0;
+
+  color: #989894;
+
+  font-family: var(--font-en);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+
+
+/* --------------------
   Tablet
 -------------------- */
 
@@ -896,7 +1692,17 @@ textarea {
     gap: 55px;
     margin-top: 95px;
   }
+
+  .certifications-area {
+    grid-template-columns: 1fr;
+    gap: 50px;
+
+    margin-top: 90px;
+  }
+
 }
+
+
 
 /* --------------------
   Smartphone
@@ -908,7 +1714,7 @@ textarea {
   }
 
   .skills-intro__lead {
-    font-size: 24px;
+    font-size: 20px;
     line-height: 1.9;
   }
 
@@ -956,6 +1762,140 @@ textarea {
     padding: 5px 11px;
     font-size: 11px;
   }
+  .about-section::before {
+    top: 130px;
+    right: 1px;
+
+    font-size: 85px;
+  }
+
+  .about-section::after {
+    bottom: 50px;
+    width: 180px;
+    height: 180px;
+  }
+
+
+  /* メイン */
+
+  .about-profile {
+    display: block;
+
+    margin-bottom: 60px;
+  }
+
+
+  /* イラスト */
+
+  .about-profile__visual {
+    width:
+      min(72vw, 280px);
+
+    margin:
+      0
+      auto
+      55px;
+  }
+
+  .about-profile__visual::after {
+    width: 60px;
+    height: 60px;
+  }
+
+
+  .about-profile__name {
+    margin-top: 18px;
+    font-size: 15px;
+  }
+
+
+  /* テキスト */
+
+  .about-profile__content {
+    max-width: none;
+    padding: 0;
+  }
+
+
+  .about-profile__label {
+    margin-bottom: 15px;
+  }
+
+
+  .about-profile__lead {
+    margin-bottom: 30px;
+
+    font-size: 27px;
+    line-height: 1.8;
+  }
+
+
+  .about-profile__body {
+    padding-left: 19px;
+  }
+
+
+  .about-profile__body p {
+    font-size: 13px;
+    line-height: 2.05;
+  }
+
+
+  /* Cards */
+
+  .profile-list--cards {
+    grid-template-columns: 1fr;
+  }
+
+
+  .profile-list--cards
+  .profile-list__item {
+    min-height: 0;
+
+    padding:
+      27px
+      23px;
+  }
+
+
+  .profile-list--cards dt {
+    margin-bottom: 15px;
+  }
+
+  .certifications-area {
+    margin-top: 70px;
+    padding-top: 55px;
+  }
+
+
+  .certifications-area__description {
+    font-size: 13px;
+  }
+
+
+  .certification-item {
+    grid-template-columns:
+      40px
+      1fr;
+
+    gap: 14px;
+
+    padding:
+      22px
+      0;
+  }
+
+
+  .certification-item__name {
+    font-size: 13px;
+  }
+
+
+  .certification-item:hover {
+    padding-left: 0;
+  }
+
+
 }
 
 /* 動きを抑える設定 */
@@ -1081,6 +2021,30 @@ textarea {
   .banner-preview__item {
     min-height: 180px;
   }
+    .about-profile {
+    grid-template-columns:
+      250px
+      minmax(0, 1fr);
+
+    gap: 55px;
+  }
+
+  .about-profile::before {
+    display: none;
+  }
+
+  .about-profile__lead {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .profile-list--cards
+  .profile-list__item {
+    padding:
+      30px
+      23px;
+  }
+
 }
 
 @media (max-width: 640px) {
@@ -1095,17 +2059,227 @@ textarea {
     width: min(100% - 32px, var(--content-width));
   }
 
-  .header__inner {
-    min-height: 66px;
+ .header__nav {
+    position: fixed;
+
+    top: 0;
+    right: 0;
+
+    z-index: 101;
+
+    display: flex;
+
+    width: min(88vw, 390px);
+    height: 100svh;
+
+    align-items: center;
+
+    padding:
+      100px
+      42px
+      60px;
+
+    background:
+      rgba(248, 246, 239, 0.98);
+
+    box-shadow:
+      -16px 0 45px
+      rgba(65, 58, 45, 0.09);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform:
+      translateX(100%);
+
+    transition:
+      transform 0.45s
+      cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.3s ease,
+      visibility 0.3s ease;
   }
 
-  .header__logo {
-    font-size: 20px;
+
+  .header__nav.is-open {
+    opacity: 1;
+    visibility: visible;
+
+    transform:
+      translateX(0);
   }
 
-  .header__nav {
+
+  .header__list {
+    display: block;
+
+    width: 100%;
+  }
+
+
+  .header__list li {
+    border-bottom:
+      1px solid
+      rgba(201, 169, 78, 0.28);
+  }
+
+
+  .header__list li:first-child {
+    border-top:
+      1px solid
+      rgba(201, 169, 78, 0.28);
+  }
+
+
+  .header__list a {
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    padding:
+      22px
+      4px;
+
+    font-size: 25px;
+
+    letter-spacing: 0.08em;
+  }
+
+
+  /* PCの下線ホバーはSPでは不要 */
+
+  .header__list a::after {
     display: none;
   }
+
+
+  /* 英字 */
+
+  .header__nav-en {
+    color:
+      var(--black);
+
+    font-family:
+      var(--font-en);
+
+    font-size: 27px;
+    line-height: 1;
+    letter-spacing: 0.08em;
+  }
+
+
+  /* 日本語 */
+
+  .header__nav-ja {
+    display: block;
+
+    color:
+      #8a7650;
+
+    font-family:
+      var(--font-ja);
+
+    font-size: 11px;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+  }
+
+
+  /* 小さい矢印 */
+
+  .header__list a::before {
+    position: absolute;
+
+    right: 1px;
+    bottom: 17px;
+
+    width: 20px;
+    height: 1px;
+
+    background:
+      var(--accent-gold);
+
+    content: "";
+  }
+
+
+  /* メニュー表示中は背景スクロール禁止 */
+
+  body.is-menu-open {
+    overflow: hidden;
+  }
+
+
+  /* --------------------
+    Hamburger
+  -------------------- */
+
+  .menu-button {
+    position: relative;
+    z-index: 102;
+
+    display: flex;
+
+    width: 44px;
+    height: 44px;
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    padding: 0;
+
+    color: inherit;
+    background: transparent;
+    border: 0;
+
+    cursor: pointer;
+  }
+
+
+  .menu-button__line {
+    display: block;
+
+    width: 25px;
+    height: 1px;
+
+    background:
+      var(--black);
+
+    transition:
+      transform 0.35s ease,
+      opacity 0.25s ease;
+  }
+
+
+  /* 開いたとき × にする */
+
+  .menu-button.is-open
+  .menu-button__line:nth-child(1) {
+    transform:
+      translateY(7px)
+      rotate(45deg);
+  }
+
+
+  .menu-button.is-open
+  .menu-button__line:nth-child(2) {
+    opacity: 0;
+  }
+
+
+  .menu-button.is-open
+  .menu-button__line:nth-child(3) {
+    transform:
+      translateY(-7px)
+      rotate(-45deg);
+  }
+
 
   .hero {
     padding-top: 66px;
@@ -1152,7 +2326,8 @@ textarea {
   }
 
   .section-header__title {
-    margin-top: 20px;
+    margin-top: 26px;
+    font-size: 26px;
   }
 
   .about {
@@ -1223,22 +2398,37 @@ textarea {
   }
 }
 @media (max-width: 640px) {
+    .hero {
+    /* 100svhをSPだけ上書き */
+    min-height: 560px;
+    height: auto;
+
+    /* 固定ヘッダー分 */
+    padding-top: 66px;
+  }
+
   .hero::before {
     background-position: 42% center;
   }
 
   .hero__inner {
     width: calc(100% - 32px);
-    padding: 130px 0 100px;
+
+    /* これが重要 */
+    min-height: 0;
+
+    /* 上下余白もコンパクトに */
+    padding: 70px 0 65px;
   }
 
   .hero__sub {
-    margin-bottom: 22px;
+    margin-bottom: 18px;
     font-size: 13px;
     letter-spacing: 0.16em;
   }
 
   .hero__title {
+    margin-bottom: 20px;
     font-size: clamp(42px, 13vw, 62px);
     letter-spacing: 0.06em;
   }
@@ -1248,11 +2438,11 @@ textarea {
   }
 
   .hero__scroll {
-    bottom: 18px;
+    bottom: 14px;
   }
 
   .hero__scroll::after {
-    height: 35px;
+    height: 28px;
   }
 }
 
@@ -1404,7 +2594,8 @@ textarea {
 .experience-card__title {
   display: block;
   margin-bottom: 24px;
-  font-size: clamp(27px, 3vw, 39px);
+  font-size: clamp(27px, 3vw, 37px);
+  font-weight: 500;
   line-height: 1.5;
 }
 
@@ -1544,7 +2735,7 @@ textarea {
 
 .experience-detail__intro h3 {
   margin-bottom: 35px;
-  font-size: clamp(27px, 3vw, 40px);
+  font-size: clamp(27px, 3vw, 29px);
   font-weight: 400;
   line-height: 1.7;
 }
@@ -1559,8 +2750,8 @@ textarea {
 
 .experience-detail__section h4 {
   margin: 0 0 20px;
-  padding-bottom: 13px;
-  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 6px;
+   border-bottom: 1px solid rgba(184, 146, 75, 0.35);
   font-size: 19px;
   font-weight: 500;
 }
@@ -1630,6 +2821,493 @@ textarea {
   font-size: 12px;
 }
 
+/* ==========================================================
+  Creative Experience
+========================================================== */
+
+
+/* --------------------
+  Summary Visual
+-------------------- */
+
+.creative-experience__visual {
+  background:
+    linear-gradient(
+      145deg,
+      #292824 0%,
+      #4a4432 55%,
+      #806b2c 100%
+    );
+}
+
+
+/* ゴールドの淡い光 */
+
+.creative-experience__visual::after {
+  position: absolute;
+  right: -35px;
+  bottom: -35px;
+
+  width: 180px;
+  height: 180px;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(240, 217, 120, 0.28) 0%,
+      rgba(240, 217, 120, 0) 68%
+    );
+
+  content: "";
+}
+
+
+/* ==========================================================
+  Creative Detail
+========================================================== */
+
+.creative-detail {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.9fr)
+    minmax(0, 1.1fr);
+
+  gap:
+    clamp(60px, 8vw, 110px);
+
+  padding:
+    80px
+    80px
+    90px;
+}
+
+
+.creative-detail__intro h3 {
+  margin:
+    0
+    0
+    30px;
+
+  color: #36332b;
+
+  font-size:
+    clamp(28px, 3vw, 29px);
+
+  font-weight: 400;
+  line-height: 1.75;
+  white-space: nowrap;
+}
+
+
+.creative-detail__intro p {
+  margin-bottom: 20px;
+
+  color: #5d5a53;
+
+  font-size: 14px;
+  line-height: 2;
+}
+
+
+.creative-detail__intro strong {
+  color: #3e392b;
+  font-weight: 600;
+}
+
+
+/* 黄色マーカー */
+
+.creative-detail__marker {
+  position: relative;
+  z-index: 0;
+
+  font-weight: 600;
+}
+
+/* --------------------
+  Data
+-------------------- */
+
+.creative-detail__data {
+  margin: 0;
+
+ border-top: 1px solid rgba(184, 146, 75, 0.35);
+}
+
+
+.creative-detail__data > div {
+  display: grid;
+
+  grid-template-columns:
+    110px
+    minmax(0, 1fr);
+
+  gap: 25px;
+
+  padding:
+    20px
+    0;
+
+ border-bottom: 1px solid rgba(184, 146, 75, 0.35);
+}
+
+
+.creative-detail__data dt {
+  color: var(--accent-deep);
+
+  font-family: var(--font-en);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+
+.creative-detail__data dd {
+  margin: 0;
+
+  color: #625f57;
+
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+
+/* ==========================================================
+  Creative Group
+========================================================== */
+
+.creative-group {
+  padding:
+    75px
+    80px
+    95px;
+
+  background:
+    rgba(255, 255, 255, 0.72);
+
+  border-top:
+    1px solid
+    var(--border-light);
+}
+
+
+.creative-group:nth-of-type(even) {
+  background:
+    rgba(247, 239, 194, 0.18);
+}
+
+
+/* --------------------
+  Heading
+-------------------- */
+
+.creative-group__header {
+  display: grid;
+
+  grid-template-columns:
+    minmax(280px, 0.75fr)
+    minmax(0, 1.25fr);
+
+  gap: 65px;
+
+  align-items: end;
+
+  margin-bottom: 50px;
+  padding-bottom: 22px;
+
+  border-bottom:
+    1px solid
+    var(--border-light);
+}
+
+
+.creative-group__en {
+  margin-bottom: 8px;
+
+  color: var(--accent-deep);
+
+  font-family: var(--font-en);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+
+.creative-group__title {
+  margin: 0;
+
+  color: #39362f;
+
+  font-size:
+    clamp(24px, 2.5vw, 32px);
+
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+
+.creative-group__lead {
+  max-width: 620px;
+  margin: 0;
+
+  color: #68655e;
+
+  font-size: 13px;
+  line-height: 2;
+}
+
+
+/* ==========================================================
+  Gallery
+========================================================== */
+
+.creative-gallery {
+  display: grid;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    55px
+    38px;
+}
+
+
+/* SNSは正方形画像 */
+
+.creative-gallery--sns
+.creative-work__image {
+  aspect-ratio: 1 / 1;
+}
+
+
+/* --------------------
+  Work
+-------------------- */
+
+.creative-work {
+  position: relative;
+
+  min-width: 0;
+}
+
+
+/* 画像 */
+
+.creative-work__image {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  overflow: hidden;
+
+  margin: 0 0 26px;
+
+  background:
+    #f0efeb;
+
+  border:
+    1px solid
+    rgba(29, 29, 28, 0.1);
+
+  box-shadow:
+    0 14px 35px
+    rgba(29, 29, 28, 0.08);
+}
+
+
+/* 画像上部の細いゴールド */
+
+.creative-work__image::before {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  z-index: 2;
+
+  width: 70px;
+  height: 3px;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--accent-gold),
+      var(--accent-yellow)
+    );
+
+  content: "";
+}
+
+
+.creative-work__image img {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+
+  transition:
+    transform 0.5s ease;
+}
+
+
+.creative-work:hover
+.creative-work__image img {
+  transform:
+    scale(1.018);
+}
+
+
+/* 広告の横長画像 */
+
+.creative-work__image--wide {
+  aspect-ratio: 16 / 9;
+}
+
+
+/* ==========================================================
+  Information
+========================================================== */
+
+.creative-work__body {
+  position: relative;
+
+  padding:
+    0
+    5px;
+}
+
+
+.creative-work__meta {
+  margin-bottom: 21px;
+}
+
+
+.creative-work__title {
+  margin:
+    0
+    0
+    12px;
+
+  color: #3d3930;
+
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+
+/* --------------------
+  Tags
+-------------------- */
+
+.creative-work__tags {
+  display: flex;
+  flex-wrap: wrap;
+
+  gap: 7px;
+}
+
+
+.creative-work__tags li {
+  padding:
+    4px
+    12px;
+
+  color: #68551f;
+
+  background:
+    rgba(240, 217, 120, 0.22);
+
+  border:
+    1px solid
+    rgba(201, 169, 78, 0.38);
+
+  border-radius:
+    100px;
+
+  font-family:
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+
+/* ==========================================================
+  Point
+========================================================== */
+
+.creative-work__point {
+  position: relative;
+
+  padding:
+    21px
+    22px
+    22px;
+
+  background:
+    rgba(241, 241, 239, 0.72);
+
+  border-left:
+    2px solid
+    var(--accent-gold);
+}
+
+
+.creative-work__point-label {
+  margin-bottom: 7px;
+
+  color: var(--accent-deep);
+
+  font-family: var(--font-en);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+
+.creative-work__point p:last-child {
+  margin-bottom: 0;
+
+  color: #625f58;
+
+  font-size: 13px;
+  line-height: 1.95;
+}
+
+
+/* ==========================================================
+  Notice
+========================================================== */
+
+.creative-detail__notice {
+  margin: 0;
+
+  padding:
+    28px
+    80px
+    55px;
+
+  color: #84817a;
+
+  background:
+    rgba(255, 255, 255, 0.72);
+
+  border-top:
+    1px solid
+    var(--border-light);
+
+  font-size: 11px;
+  line-height: 1.9;
+}
+
 /* --------------------
   Tablet
 -------------------- */
@@ -1655,6 +3333,47 @@ textarea {
   .experience-detail__notice {
     margin: 0 50px 55px;
   }
+  .creative-detail {
+    grid-template-columns: 1fr;
+
+    gap: 45px;
+
+    padding:
+      65px
+      50px
+      70px;
+  }
+
+
+  .creative-group {
+    padding:
+      65px
+      50px
+      75px;
+  }
+
+
+  .creative-group__header {
+    grid-template-columns: 1fr;
+
+    gap: 15px;
+  }
+
+
+  .creative-gallery {
+    gap:
+      45px
+      28px;
+  }
+
+
+  .creative-detail__notice {
+    padding:
+      26px
+      50px
+      45px;
+  }
+
 }
 
 /* --------------------
@@ -1679,7 +3398,7 @@ textarea {
 
   .experience-card__title {
     margin-bottom: 18px;
-    font-size: 26px;
+    font-size: 24px;
   }
 
   .experience-card__description {
@@ -1702,7 +3421,8 @@ textarea {
   }
 
   .experience-detail__intro h3 {
-    font-size: 26px;
+        font-size: 20px;
+        font-weight: 500;
   }
 
   .experience-detail__list {
@@ -1720,6 +3440,81 @@ textarea {
 
   .experience-detail__notice {
     margin: 0 24px 40px;
+  }
+  .creative-detail {
+    padding:
+      48px
+      24px
+      55px;
+  }
+
+
+  .creative-detail__intro h3 {
+        font-size: 20px;
+        font-weight: 500;
+  }
+
+
+  .creative-detail__data > div {
+    display: block;
+  }
+
+
+  .creative-detail__data dt {
+    margin-bottom: 5px;
+  }
+
+
+  .creative-group {
+    padding:
+      50px
+      24px
+      60px;
+  }
+
+
+  .creative-group__header {
+    margin-bottom: 35px;
+  }
+
+
+  .creative-group__title {
+    font-size: 24px;
+  }
+
+
+  /* 1列 */
+
+  .creative-gallery {
+    grid-template-columns: 1fr;
+
+    gap: 48px;
+  }
+
+
+  .creative-work__image {
+    margin-bottom: 22px;
+  }
+
+
+  .creative-work__title {
+    font-size: 17px;
+  }
+
+
+  .creative-work__point {
+    padding:
+      18px
+      18px
+      19px;
+  }
+
+
+  .creative-detail__notice {
+    padding:
+      24px
+      24px
+      40px;
   }
 }
 
@@ -1806,18 +3601,13 @@ textarea {
   position: relative;
   display: block;
   overflow: hidden;
-
-  aspect-ratio: 16 / 9;
-
-  background:
-    var(--light-gray);
 }
 
 .personal-project__visual img {
   width: 100%;
   height: 100%;
 
-  object-fit: cover;
+  object-fit: contain;
   object-position: center top;
 
   transition:
@@ -1893,7 +3683,7 @@ textarea {
 .personal-project__category {
   margin-bottom: 8px;
 
-  color: var(--medium-gray);
+  color: var(--accent-deep);
 
   font-family: var(--font-en);
   font-size: 16px;
@@ -1907,6 +3697,21 @@ textarea {
     0
     5px;
 
+  color: transparent;
+
+  background:
+    linear-gradient(
+      110deg,
+      #66531e 0%,
+      #9a7e2f 35%,
+      #c9a94e 60%,
+      #806b2c 100%
+    );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
   font-family: var(--font-en);
   font-size:
     clamp(34px, 4.6vw, 58px);
@@ -1919,7 +3724,7 @@ textarea {
 .personal-project__subtitle {
   margin: 0;
 
-  color: #555552;
+  color: #5b574d;
 
   font-size: 16px;
   letter-spacing: 0.07em;
@@ -1935,11 +3740,14 @@ textarea {
     6px
     15px;
 
-  color: #656561;
+  color: #6c5921;
+
+  background:
+    rgba(240, 217, 120, 0.22);
 
   border:
     1px solid
-    var(--border-light);
+    rgba(201, 169, 78, 0.55);
 
   font-family: var(--font-en);
   font-size: 12px;
@@ -1960,7 +3768,7 @@ textarea {
     0
     45px;
 
-  color: #555552;
+  color: #65615a;
 
   font-size: 15px;
   line-height: 2.15;
@@ -2000,8 +3808,21 @@ textarea {
 
 
 .personal-project__data dt {
+  width: fit-content;
+  height: fit-content;
+
+  padding:
+    3px
+    10px;
+
+  color: #6f5922;
+
+background: #f4f4f2;
+
   font-family: var(--font-en);
   font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
   letter-spacing: 0.08em;
 }
 
@@ -2009,7 +3830,7 @@ textarea {
 .personal-project__data dd {
   margin: 0;
 
-  color: #5c5c58;
+  color: #65615a;
 
   font-size: 14px;
   line-height: 1.9;
@@ -2034,11 +3855,14 @@ textarea {
     5px
     13px;
 
-  color: #676764;
+  color: #686157;
+
+  background:
+    rgba(255, 255, 255, 0.78);
 
   border:
     1px solid
-    var(--border-light);
+    rgba(201, 169, 78, 0.3);
 
   font-size: 11px;
   line-height: 1.6;
@@ -2070,14 +3894,14 @@ textarea {
     10px
     19px;
 
-  color: var(--black);
+  color: #514831;
 
   background:
     transparent;
 
   border:
     1px solid
-    var(--black);
+    #514831;
 
   font-family: var(--font-en);
   font-size: 14px;
@@ -2093,8 +3917,9 @@ textarea {
 
 .personal-project__button:hover {
   color: var(--white);
+
   background:
-    var(--dark-gray);
+    #514831;
 
   transform:
     translateY(-3px);
@@ -2105,13 +3930,21 @@ textarea {
   color: var(--white);
 
   background:
-    var(--dark-gray);
+    #514831;
+
+  border-color:
+    #514831;
 }
 
 
 .personal-project__button--primary:hover {
+  color: #3d351e;
+
   background:
-    #484846;
+    var(--accent-yellow);
+
+  border-color:
+    var(--accent-yellow);
 }
 
 
@@ -2182,13 +4015,6 @@ textarea {
 
   .personal-projects {
     margin-top: 80px;
-  }
-
-
-  /* Thumbnail */
-
-  .personal-project__visual {
-    aspect-ratio: 4 / 3;
   }
 
   .personal-project__visual img {
@@ -2271,6 +4097,834 @@ textarea {
 
   .personal-project__button {
     width: 100%;
+  }
+
+}
+
+/* ==========================================================
+  Visual Polish
+  Aboutの黄色アクセントを全セクションへ展開
+========================================================== */
+
+
+/* --------------------
+  Shared Accent
+-------------------- */
+
+.works-section,
+.skills-section,
+.contact-section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.works-section__inner,
+.skills-section__inner,
+.contact-section__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.works-section .section-header,
+.skills-section .section-header,
+.contact-section .section-header {
+  position: relative;
+}
+
+.works-section .section-header::after,
+.skills-section .section-header::after,
+.contact-section .section-header::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  width: 120px;
+  height: 3px;
+  background:
+    linear-gradient(
+      90deg,
+      var(--accent-gold),
+      var(--accent-yellow)
+    );
+  content: "";
+}
+
+
+/* --------------------
+  Works Decoration
+-------------------- */
+
+.works-section::before {
+  position: absolute;
+  top: 85px;
+  right: -35px;
+  z-index: -1;
+  color: rgba(29, 29, 28, 0.026);
+  content: "WORKS";
+  font-family: var(--font-en);
+  font-size: clamp(150px, 22vw, 330px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.015em;
+  pointer-events: none;
+}
+
+.works-section::after {
+  position: absolute;
+  top: 610px;
+  left: -55px;
+  z-index: -1;
+  width: 280px;
+  height: 280px;
+  background-image:
+    radial-gradient(
+      rgba(185, 154, 61, 0.17) 1.25px,
+      transparent 1.25px
+    );
+  background-size: 13px 13px;
+  content: "";
+  pointer-events: none;
+}
+
+.works-section__decor {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.works-section__decor--01 {
+  top: 180px;
+  left: -145px;
+  width: 320px;
+  height: 320px;
+  background: rgba(240, 217, 120, 0.16);
+}
+
+.works-section__decor--02 {
+  top: 54%;
+  right: -105px;
+  width: 210px;
+  height: 210px;
+  border: 1px solid rgba(201, 169, 78, 0.24);
+}
+
+.works-category-heading {
+  position: relative;
+  z-index: 1;
+}
+
+.works-category-heading__title {
+  position: relative;
+  width: fit-content;
+}
+
+.works-category-heading__title::after {
+  position: absolute;
+  right: -18px;
+  bottom: 0.17em;
+  left: -5px;
+  z-index: -1;
+  height: 0.32em;
+  background: rgba(245, 225, 137, 0.46);
+  content: "";
+  transform: skewX(-7deg);
+}
+
+.experience-list {
+  position: relative;
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.experience-card__visual {
+  box-shadow:
+    0 14px 34px
+    rgba(29, 29, 28, 0.08);
+}
+
+.experience-card__visual::before {
+  border-color: rgba(240, 217, 120, 0.22);
+}
+
+.experience-card__trigger:hover
+.experience-card__category {
+  color: var(--accent-deep);
+}
+
+.experience-card__tags > span {
+  background: rgba(255, 255, 255, 0.58);
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.experience-card__trigger:hover
+.experience-card__tags > span {
+  background: rgba(247, 239, 194, 0.5);
+  border-color: rgba(201, 169, 78, 0.34);
+}
+
+.personal-project {
+  position: relative;
+  margin: 0 -28px;
+  padding: 28px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(247, 239, 194, 0.2),
+      rgba(255, 255, 255, 0.78) 45%,
+      rgba(255, 255, 255, 0.2)
+    );
+  border:
+    1px solid
+    rgba(29, 29, 28, 0.1);
+  box-shadow:
+    0 18px 50px
+    rgba(29, 29, 28, 0.05);
+}
+
+.personal-project::before {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 92px;
+  height: 4px;
+  background:
+    linear-gradient(
+      90deg,
+      var(--accent-gold),
+      var(--accent-yellow)
+    );
+  content: "";
+}
+
+.personal-project__badge {
+  background: rgba(240, 217, 120, 0.28);
+  border-color: rgba(201, 169, 78, 0.55);
+}
+
+
+/* --------------------
+  Skills Decoration
+-------------------- */
+
+.skills-section::before {
+  position: absolute;
+  top: 105px;
+  right: -40px;
+  z-index: 0;
+  color: rgba(255, 255, 255, 0.025);
+  content: "SKILLS";
+  font-family: var(--font-en);
+  font-size: clamp(150px, 22vw, 330px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.skills-section::after {
+  position: absolute;
+  top: 34%;
+  right: -190px;
+  z-index: 0;
+  width: 470px;
+  height: 470px;
+  background:
+    radial-gradient(
+      circle,
+      rgba(240, 217, 120, 0.1) 0%,
+      rgba(240, 217, 120, 0) 70%
+    );
+  content: "";
+  pointer-events: none;
+}
+
+.skills-section__decor {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.skills-section__decor--01 {
+  top: 490px;
+  left: -115px;
+  width: 235px;
+  height: 235px;
+  border:
+    1px solid
+    rgba(240, 217, 120, 0.17);
+  border-radius: 50%;
+}
+
+.skills-section__decor--02 {
+  right: 3%;
+  bottom: 180px;
+  width: 230px;
+  height: 230px;
+  background-image:
+    radial-gradient(
+      rgba(240, 217, 120, 0.18) 1.2px,
+      transparent 1.2px
+    );
+  background-size: 14px 14px;
+  opacity: 0.55;
+}
+
+.skills-section .section-header::after {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(201, 169, 78, 0.85),
+      var(--accent-yellow)
+    );
+}
+
+.skills-intro {
+  position: relative;
+}
+
+.skills-intro::after {
+  position: absolute;
+  top: -35px;
+  right: 0;
+  width: 75px;
+  height: 75px;
+  border-top:
+    1px solid
+    rgba(240, 217, 120, 0.45);
+  border-right:
+    1px solid
+    rgba(240, 217, 120, 0.45);
+  content: "";
+}
+
+.capability-card__number {
+  color: #c7ae5b;
+}
+
+.capability-card:hover
+.capability-card__title {
+  color: #f6e7a1;
+}
+
+.tool-groups {
+  position: relative;
+}
+
+.tool-groups::before {
+  position: absolute;
+  top: -28px;
+  right: 0;
+  color: rgba(240, 217, 120, 0.42);
+  content: "TOOLS";
+  font-family: var(--font-en);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+}
+
+
+/* --------------------
+  Contact
+-------------------- */
+
+.section--contact {
+  background:
+    linear-gradient(
+      135deg,
+      #e7e6e1 0%,
+      #f1f0eb 48%,
+      #e2e1dc 100%
+    );
+}
+
+.contact-section::before {
+  position: absolute;
+  top: 95px;
+  right: -55px;
+  z-index: -1;
+  color: rgba(29, 29, 28, 0.032);
+  content: "CONTACT";
+  font-family: var(--font-en);
+  font-size: clamp(125px, 19vw, 285px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.contact-section::after {
+  position: absolute;
+  bottom: -45px;
+  left: -30px;
+  z-index: -1;
+  width: 260px;
+  height: 260px;
+  background-image:
+    radial-gradient(
+      rgba(185, 154, 61, 0.2) 1.3px,
+      transparent 1.3px
+    );
+  background-size: 13px 13px;
+  content: "";
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.contact-section__circle {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.contact-section__circle--01 {
+  top: 185px;
+  left: -145px;
+  width: 330px;
+  height: 330px;
+  background: rgba(240, 217, 120, 0.22);
+}
+
+.contact-section__circle--02 {
+  right: -100px;
+  bottom: 110px;
+  width: 220px;
+  height: 220px;
+  border:
+    1px solid
+    rgba(201, 169, 78, 0.3);
+}
+
+.contact-section__header {
+  margin-bottom: 78px;
+}
+
+.contact-layout {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 0.82fr)
+    minmax(480px, 1.18fr);
+  gap: clamp(65px, 8vw, 110px);
+  align-items: start;
+}
+
+.contact-copy {
+  position: sticky;
+  top: 130px;
+}
+
+.contact-copy__label {
+  margin-bottom: 18px;
+  color: var(--accent-deep);
+  font-family: var(--font-en);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.contact__title {
+  position: relative;
+  margin-bottom: 32px;
+  color: #2d2c29;
+  font-family: var(--font-en);
+  font-size:
+    clamp(48px, 6vw, 78px);
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: 0.015em;
+}
+
+.contact__title::after {
+  display: block;
+  width: 84px;
+  height: 4px;
+  margin-top: 27px;
+  background:
+    linear-gradient(
+      90deg,
+      var(--accent-gold),
+      var(--accent-yellow)
+    );
+  content: "";
+}
+
+.contact__text {
+  max-width: 480px;
+  margin-bottom: 44px;
+  color: #5b5954;
+  font-size: 14px;
+  line-height: 2.1;
+}
+
+.contact-copy__note {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 18px;
+  max-width: 430px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(29, 29, 28, 0.14);
+}
+
+.contact-copy__note-number {
+  color: #a88a35;
+  font-family: var(--font-en);
+  font-size: 15px;
+  letter-spacing: 0.12em;
+}
+
+.contact-copy__note p {
+  margin: 0;
+  color: #76736c;
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+
+/* Form Card */
+
+.contact-form-card {
+  position: relative;
+  padding:
+    clamp(32px, 4vw, 52px);
+  background:
+    rgba(255, 255, 255, 0.78);
+  border:
+    1px solid
+    rgba(29, 29, 28, 0.1);
+  box-shadow:
+    0 22px 55px
+    rgba(44, 42, 35, 0.08);
+  backdrop-filter: blur(5px);
+}
+
+.contact-form-card::before {
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 105px;
+  height: 4px;
+  background:
+    linear-gradient(
+      90deg,
+      var(--accent-gold),
+      var(--accent-yellow)
+    );
+  content: "";
+}
+
+.contact-form-card::after {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 48px;
+  height: 48px;
+  border-top:
+    1px solid
+    rgba(201, 169, 78, 0.32);
+  border-right:
+    1px solid
+    rgba(201, 169, 78, 0.32);
+  content: "";
+  pointer-events: none;
+}
+
+.contact-form {
+  display: grid;
+  gap: 28px;
+}
+
+.contact-form__row {
+  display: grid;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.contact-form__field {
+  display: grid;
+  gap: 10px;
+}
+
+.contact-form__field label {
+  color: #3c3a35;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+}
+
+.contact-form__field label span {
+  margin-left: 8px;
+  color: #a18432;
+  font-family: var(--font-en);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.contact-form__field input,
+.contact-form__field select,
+.contact-form__field textarea {
+  width: 100%;
+  color: var(--black);
+  background: rgba(255, 255, 255, 0.52);
+  border: 0;
+  border-bottom:
+    1px solid
+    rgba(29, 29, 28, 0.26);
+  border-radius: 0;
+  outline: none;
+  transition:
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.contact-form__field input,
+.contact-form__field select {
+  min-height: 50px;
+  padding: 8px 4px;
+}
+
+.contact-form__field textarea {
+  min-height: 170px;
+  padding: 13px 4px;
+  resize: vertical;
+}
+
+.contact-form__field input::placeholder,
+.contact-form__field textarea::placeholder {
+  color: #aaa79f;
+}
+
+.contact-form__field input:focus,
+.contact-form__field select:focus,
+.contact-form__field textarea:focus {
+  background: rgba(247, 239, 194, 0.2);
+  border-bottom-color: var(--accent-gold);
+  box-shadow:
+    0 1px 0
+    var(--accent-gold);
+}
+
+.contact-form__submit {
+  display: flex;
+  width: min(100%, 280px);
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 6px;
+  padding: 12px 20px;
+  color: var(--white);
+  background: var(--dark-gray);
+  border: 1px solid var(--dark-gray);
+  cursor: pointer;
+  font-family: var(--font-en);
+  font-size: 14px;
+  letter-spacing: 0.13em;
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.contact-form__submit:hover {
+  color: var(--black);
+  background: var(--accent-yellow);
+  border-color: var(--accent-yellow);
+  transform: translateY(-3px);
+}
+
+.contact-form__submit span:last-child {
+  font-size: 20px;
+}
+
+
+/* --------------------
+  Footer Polish
+-------------------- */
+
+.footer {
+  position: relative;
+  border-top:
+    3px solid
+    var(--accent-yellow);
+}
+
+.footer__inner {
+  gap: 30px;
+}
+
+.footer__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #c7c6c2;
+  font-family: var(--font-en);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.footer__back:hover {
+  color: var(--accent-yellow);
+  transform: translateY(-2px);
+}
+
+
+/* --------------------
+  Polish Responsive
+-------------------- */
+
+@media (max-width: 900px) {
+
+  .personal-project {
+    margin: 0;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .contact-copy {
+    position: static;
+  }
+
+  .contact__text {
+    max-width: 620px;
+  }
+
+  .contact-form-card {
+    max-width: 680px;
+  }
+
+}
+
+
+@media (max-width: 640px) {
+
+  .works-section::before,
+  .skills-section::before,
+  .contact-section::before {
+    top: 115px;
+right: -11px;
+font-size: 79px;
+  }
+
+  .works-section::after {
+    top: 520px;
+    left: -100px;
+    width: 200px;
+    height: 200px;
+  }
+
+  .works-section__decor--01 {
+    top: 180px;
+    left: -110px;
+    width: 220px;
+    height: 220px;
+  }
+
+  .works-section__decor--02 {
+    right: -85px;
+    width: 160px;
+    height: 160px;
+  }
+
+  .personal-project {
+    padding: 14px;
+  }
+
+  .skills-section__decor--01 {
+    left: -85px;
+    width: 170px;
+    height: 170px;
+  }
+
+  .skills-section__decor--02 {
+    right: -45px;
+    bottom: 115px;
+    width: 165px;
+    height: 165px;
+  }
+
+  .skills-intro::after {
+    width: 48px;
+    height: 48px;
+  }
+
+  .contact-section__circle--01 {
+    top: 190px;
+    left: -95px;
+    width: 205px;
+    height: 205px;
+  }
+
+  .contact-section__circle--02 {
+    right: -85px;
+    bottom: 60px;
+    width: 160px;
+    height: 160px;
+  }
+
+  .contact-section__header {
+    margin-bottom: 50px;
+  }
+
+  .contact-layout {
+    gap: 42px;
+  }
+
+  .contact__title {
+    font-size: 47px;
+  }
+
+  .contact__text br {
+    display: none;
+  }
+
+  .contact-form-card {
+    padding: 28px 20px;
+  }
+
+  .contact-form__row {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .contact-form__submit {
+    width: 100%;
+  }
+
+  .footer__inner {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 24px;
+    padding: 22px 0;
+    text-align: center;
+  }
+
+  .footer__back {
+    order: -1;
+    width: 100%;
+    justify-content: center;
+  }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+  .contact-form__submit,
+  .footer__back,
+  .experience-card__tags > span {
+    transition: none;
   }
 
 }

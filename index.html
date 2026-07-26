@@ -27,27 +27,98 @@
 <body>
 
   <!-- Header -->
-  <header class="header">
-    <div class="header__inner">
-      <a href="./" class="header__logo">
-        Mana Portfolio
-      </a>
+<header class="header">
+  <div class="header__inner">
 
-      <nav class="header__nav" aria-label="メインナビゲーション">
-        <ul class="header__list">
-          <li><a href="#about">About</a></li>
-          <li><a href="#works">Works</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
+    <!-- ロゴ -->
+    <a
+      href="#top"
+      class="header__logo"
+    >
+      Mana Portfolio
+    </a>
+
+
+    <!-- PC・SP共通ナビ -->
+    <nav
+      id="global-nav"
+      class="header__nav"
+      aria-label="メインナビゲーション"
+    >
+      <ul class="header__list">
+
+        <li>
+          <a href="#about">
+            <span class="header__nav-en">
+              About
+            </span>
+
+            <span class="header__nav-ja">
+              私について
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#works">
+            <span class="header__nav-en">
+              Works
+            </span>
+
+            <span class="header__nav-ja">
+              制作実績
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#skills">
+            <span class="header__nav-en">
+              Skills
+            </span>
+
+            <span class="header__nav-ja">
+              スキル
+            </span>
+          </a>
+        </li>
+
+        <li>
+          <a href="#contact">
+            <span class="header__nav-en">
+              Contact
+            </span>
+
+            <span class="header__nav-ja">
+              お問い合わせ
+            </span>
+          </a>
+        </li>
+
+      </ul>
+    </nav>
+
+
+    <!-- SPハンバーガー -->
+    <button
+      class="menu-button"
+      type="button"
+      aria-label="メニューを開く"
+      aria-controls="global-nav"
+      aria-expanded="false"
+    >
+      <span class="menu-button__line"></span>
+      <span class="menu-button__line"></span>
+      <span class="menu-button__line"></span>
+    </button>
+
+  </div>
+</header>
 
   <main>
 
 <!-- Hero -->
-<section class="hero" aria-label="ポートフォリオのメインビジュアル">
+<section  id="top" class="hero" aria-label="ポートフォリオのメインビジュアル">
   <div class="hero__inner">
     <p class="hero__sub">
       Web Production &amp; Operation
@@ -68,80 +139,180 @@
 </section>
 
     <!-- About -->
-    <section id="about" class="section section--gray">
-      <div class="container">
+<!-- About -->
+<section
+  id="about"
+  class="section section--gray about-section"
+>
+  <div class="container about-section__inner">
 
-        <div class="section-header">
-          <div>
-            <p class="section-header__number">02</p>
-            <p class="section-header__en">About</p>
-          </div>
+    <!-- 背景装飾 -->
+    <span
+      class="about-section__circle about-section__circle--01"
+      aria-hidden="true"
+    ></span>
 
-          <h2 class="section-header__title">
-            私について
-          </h2>
+    <span
+      class="about-section__circle about-section__circle--02"
+      aria-hidden="true"
+    ></span>
+
+    <!-- セクション見出し -->
+    <div class="section-header about-section__header">
+      <div>
+        <p class="section-header__number">
+          02
+        </p>
+
+        <p class="section-header__en">
+          About
+        </p>
+      </div>
+
+      <h2 class="section-header__title">
+        私について
+      </h2>
+    </div>
+
+
+    <!-- メイン -->
+    <div class="about-profile">
+
+      <!-- イラスト -->
+      <div class="about-profile__visual">
+
+        <div class="about-profile__image-wrap">
+          <img
+            class="about-profile__image"
+            src="./assets/images/profile-illustration.png"
+            alt="プロフィールイラスト"
+            width="420"
+            height="420"
+            loading="lazy"
+          >
         </div>
 
-        <div class="about">
-          <div class="about__lead">
-            <p>
-              制作だけでなく、更新や運用まで。<br>
-              日々の業務を丁寧に支えます。
-            </p>
-          </div>
-
-          <div class="about__body">
-            <p>
-              Web制作会社や広告関連業務において、Webサイト制作・更新、
-              バナー制作、コンテンツ入稿などを経験してきました。
-            </p>
-
-            <p>
-              デザインの見た目だけではなく、情報を分かりやすく整理すること、
-              修正内容や期限を確認しながら、正確に進めることを大切にしています。
-            </p>
-
-            <p>
-              今後は事務・運用業務を中心に、必要に応じてWebサイトの更新や
-              画像制作にも携われる仕事を希望しています。
-            </p>
-          </div>
-        </div>
-
-        <dl class="profile-list">
-          <div class="profile-list__item">
-            <dt>Experience</dt>
-            <dd>Web制作・更新・バナー制作・記事入稿</dd>
-          </div>
-
-          <div class="profile-list__item">
-            <dt>Strength</dt>
-            <dd>情報整理・細かな修正・正確な進行</dd>
-          </div>
-
-          <div class="profile-list__item">
-            <dt>Work Style</dt>
-            <dd>事務・運用を中心に、一部Web制作にも対応</dd>
-          </div>
-        </dl>
+        <p class="about-profile__name">
+          <span>Web Production</span>
+          &amp; Operation
+        </p>
 
       </div>
-    </section>
+
+
+      <!-- テキスト -->
+      <div class="about-profile__content">
+
+        <p class="about-profile__label">
+          PROFILE
+        </p>
+
+        <p class="about-profile__lead">
+          制作だけでなく、<span class="about-profile__accent">更新や運用</span>まで。
+          <br>
+          日々の業務を<strong>丁寧に支えます。</strong>
+        </p>
+
+        <div class="about-profile__body">
+
+          <p>
+            Web制作会社や広告関連業務において、<strong>Webサイト制作・更新、バナー制作、コンテンツ入稿</strong>などを経験してきました。
+          </p>
+
+          <p>
+            デザインの見た目だけではなく、<span class="about-profile__highlight">情報を分かりやすく整理すること</span>や、修正内容・期限を確認しながら正確に進めることを大切にしています。
+          </p>
+
+          <p>
+           今後は事務・運用業務を中心に、必要に応じてWebサイトの更新や画像制作にも携われる仕事を希望しています。
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- プロフィール情報 -->
+    <dl class="profile-list profile-list--cards">
+
+      <div class="profile-list__item" data-number="01">
+        <dt>
+          <span class="profile-list__number">
+            01
+          </span>
+
+          Experience
+        </dt>
+
+        <dd>
+          <strong>
+            Web制作・更新</strong>を中心に、バナー制作や記事入稿まで対応
+        </dd>
+      </div>
+
+
+      <div class="profile-list__item" data-number="02">
+        <dt>
+          <span class="profile-list__number">
+            02
+          </span>
+
+          Strength
+        </dt>
+
+        <dd>
+          情報整理・細かな修正・<strong>正確に進めること</strong>が得意
+        </dd>
+      </div>
+
+
+      <div class="profile-list__item" data-number="03">
+        <dt>
+          <span class="profile-list__number">
+            03
+          </span>
+
+          Work Style
+        </dt>
+
+        <dd>事務・運用を中心に、<strong>Web制作にも対応
+          </strong>
+        </dd>
+      </div>
+
+    </dl>
+
+  </div>
+</section>
 
 <!-- Works -->
-<section id="works" class="section section--white">
-  <div class="container">
+<section id="works" class="section section--white works-section">
+  <div class="container works-section__inner">
+
+    <span
+      class="works-section__decor works-section__decor--01"
+      aria-hidden="true"
+    ></span>
+
+    <span
+      class="works-section__decor works-section__decor--02"
+      aria-hidden="true"
+    ></span>
 
     <div class="section-header">
       <div>
         <p class="section-header__number">03</p>
-<p class="section-header__en">Works</p>
+        <p class="section-header__en">Works</p>
+      </div>
 
-<h2 class="section-header__title">
-  制作実績
-</h2>
+      <h2 class="section-header__title">
+        制作実績
+      </h2>
     </div>
-<!-- 実務経験 -->
+
+    <!-- 実務経験 -->
 <div class="works-category-heading">
   <p class="works-category-heading__en">
     Professional Experience
@@ -194,9 +365,7 @@
             </span>
 
             <span class="experience-card__description">
-              医療機関の新規Webサイト制作を計3案件担当。
-              サイト構成や本文作成から、デザイン、コーディング、
-              修正、公開まで一連の工程に対応しました。
+              医療機関の新規Webサイト制作を計3案件担当。サイト構成や本文作成から、デザイン、コーディング、修正、公開まで一連の工程に対応しました。
             </span>
 
             <span class="experience-card__tags">
@@ -210,7 +379,7 @@
           <!-- 開閉ボタン -->
           <span class="experience-card__action">
             <span class="experience-card__action-text">
-              詳細を見る
+              View Details
             </span>
 
             <span
@@ -242,16 +411,11 @@
                 </h3>
 
                 <p>
-                  制作会社在籍時に、医療機関の新規Webサイト制作を
-                  計3案件担当しました。
+                  制作会社在籍時に、医療機関の新規Webサイト制作を計3案件担当しました。
                 </p>
 
                 <p>
-                  提供された資料やクライアントの要望をもとに、
-                  サイト全体のページ構成を考え、
-                  各ページの本文作成からWebデザイン、
-                  HTML・CSSコーディング、修正対応、
-                  公開作業まで一連の制作工程に対応しました。
+                  提供された資料やクライアントの要望をもとに、サイト全体のページ構成を考え、各ページの本文作成からWebデザイン、HTML・CSSコーディング、修正対応、公開作業まで一連の制作工程に対応しました。
                 </p>
               </div>
 
@@ -277,16 +441,11 @@
                   <h4>制作時に意識したこと</h4>
 
                   <p>
-                    医療に関する専門的な情報を、
-                    患者様にも理解しやすい内容にするため、
-                    必要な情報を整理しながら、
-                    見出しや文章の順番を設計しました。
+                    医療に関する専門的な情報を、患者様にも理解しやすい内容にするため、必要な情報を整理しながら、見出しや文章の順番を設計しました。
                   </p>
 
                   <p>
-                    診療内容を説明するだけでなく、
-                    医院の特徴や患者様が知りたい情報が
-                    自然に伝わる構成と文章を意識しています。
+                    診療内容を説明するだけでなく、医院の特徴や患者様が知りたい情報が自然に伝わる構成と文章を意識しています。
                   </p>
                 </section>
 
@@ -299,10 +458,7 @@
                   </p>
 
                   <p>
-                    一部分だけを修正するのではなく、
-                    サイト全体の文章やデザインとの整合性を確認し、
-                    情報の抜け漏れや表示崩れが起きないよう
-                    注意して進めました。
+                    一部分だけを修正するのではなく、サイト全体の文章やデザインとの整合性を確認し、情報の抜け漏れや表示崩れが起きないよう注意して進めました。
                   </p>
                 </section>
 
@@ -328,14 +484,423 @@
             </div>
 
             <p class="experience-detail__notice">
-              ※守秘義務および権利保護のため、
-              医院名・URL・実際のサイト画面は非公開としています。
+              ※守秘義務および権利保護のため、医院名・URL・実際のサイト画面は非公開としています。
             </p>
 
           </div>
         </div>
 
       </article>
+
+      <!-- ========================================
+  02 広告・SNSクリエイティブ制作
+========================================= -->
+
+<article class="experience-card creative-experience">
+
+  <!-- カードを開くボタン -->
+  <button
+    class="experience-card__trigger"
+    type="button"
+    aria-expanded="false"
+  >
+
+    <!-- 左：ビジュアル -->
+    <span class="experience-card__visual creative-experience__visual">
+
+      <span class="experience-card__eyebrow">
+        BANNER DESIGN / SOCIAL MEDIA
+      </span>
+
+      <span class="experience-card__visual-title">
+        CREATIVE<br>
+        DESIGN
+      </span>
+
+      <span class="experience-card__project-count">
+        4 WORKS
+      </span>
+
+    </span>
+
+
+    <!-- 中央：概要 -->
+    <span class="experience-card__summary">
+
+      <span class="experience-card__category">
+        Banner Design / Social Media
+      </span>
+
+      <strong class="experience-card__title">
+        広告・SNSクリエイティブ制作
+      </strong>
+
+      <span class="experience-card__description">
+        食品会社でのSNS運用およびWeb広告関連業務にて、キャンペーン・番組宣伝用のバナー制作を担当しました。媒体やターゲット、訴求内容に合わせて、視認性や情報の優先順位を意識して制作しています。
+      </span>
+
+      <span class="experience-card__tags">
+        <span>Photoshop</span>
+        <span>Canva</span>
+        <span>Banner Design</span>
+        <span>SNS</span>
+        <span>Web Advertising</span>
+      </span>
+
+    </span>
+
+
+    <!-- 右：詳細を見る -->
+    <span class="experience-card__action">
+
+      <span>
+        View Details
+      </span>
+
+      <span
+        class="experience-card__icon"
+        aria-hidden="true"
+      ></span>
+
+    </span>
+
+  </button>
+
+
+  <!-- ========================================
+    詳細パネル
+  ========================================= -->
+
+  <div class="experience-card__panel">
+
+    <div class="experience-card__panel-inner">
+
+      <div class="creative-detail">
+
+        <!-- =============================
+          INTRO
+        ============================== -->
+
+        <div class="creative-detail__intro">
+
+          <p class="experience-detail__label">
+            Creative Works
+          </p>
+
+          <h3>
+            目的や媒体に合わせた、<br><span class="creative-detail__marker">分かりやすく伝わるデザイン</span>を。
+          </h3>
+
+          <p>
+            SNSキャンペーンやWeb広告など、用途の異なるクリエイティブ制作を経験しました。
+          </p>
+
+          <p>
+            商品の魅力やキャンペーン内容、放送日時などの重要な情報が短時間で伝わるよう、<strong>文字の優先順位・配色・視線誘導</strong>を意識して制作しています。
+          </p>
+
+        </div>
+
+
+        <!-- =============================
+          制作情報
+        ============================== -->
+
+        <dl class="creative-detail__data">
+
+          <div>
+            <dt>Role</dt>
+
+            <dd>
+              バナーデザイン /
+              画像加工 /
+              レイアウト /
+              文字組み
+            </dd>
+          </div>
+
+          <div>
+            <dt>Tools</dt>
+
+            <dd>
+              Photoshop / Canva
+            </dd>
+          </div>
+
+          <div>
+            <dt>Works</dt>
+
+            <dd>
+              SNSキャンペーン /
+              Web広告クリエイティブ
+            </dd>
+          </div>
+
+        </dl>
+
+      </div>
+
+
+      <!-- ========================================
+        SNS
+      ========================================= -->
+
+      <section class="creative-group">
+
+        <header class="creative-group__header">
+
+          <div>
+            <p class="creative-group__en">
+              01 / SOCIAL MEDIA
+            </p>
+
+            <h4 class="creative-group__title">
+              SNSキャンペーンバナー
+            </h4>
+          </div>
+
+          <p class="creative-group__lead">
+            食品会社でのX運用において、キャンペーン告知用のクリエイティブを制作しました。
+          </p>
+
+        </header>
+
+
+        <div class="creative-gallery creative-gallery--sns">
+
+          <!-- SNS 01 -->
+          <article class="creative-work">
+
+            <figure class="creative-work__image">
+
+              <img
+                src="./assets/images/banner_sns_01.jpg"
+                alt="味噌商品のプレゼントキャンペーンバナー"
+                loading="lazy"
+              >
+
+            </figure>
+
+
+            <div class="creative-work__body">
+
+              <div class="creative-work__meta">
+
+                <h5 class="creative-work__title">
+                  プレゼントキャンペーン
+                </h5>
+
+                <ul class="creative-work__tags">
+                  <li>Canva</li>
+                  <li>X Campaign</li>
+                </ul>
+
+              </div>
+
+
+              <div class="creative-work__point">
+
+                <p class="creative-work__point-label">
+                  POINT
+                </p>
+
+                <p>
+                  プレゼント内容や応募条件がひと目で伝わるよう、商品を大きく中央に配置。「キャンペーン」の文字を目立たせ、認知拡大と参加促進を目的に、視認性と訴求力を意識しました。
+                </p>
+
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- SNS 02 -->
+          <article class="creative-work">
+
+            <figure class="creative-work__image">
+
+              <img
+                src="./assets/images/banner_sns_02.jpg"
+                alt="クラフト味噌フォロー＆リポストキャンペーンバナー"
+                loading="lazy"
+              >
+
+            </figure>
+
+
+            <div class="creative-work__body">
+
+              <div class="creative-work__meta">
+
+                <h5 class="creative-work__title">
+                  フォロー＆リポストキャンペーン
+                </h5>
+
+                <ul class="creative-work__tags">
+                  <li>Canva</li>
+                  <li>X Campaign</li>
+                </ul>
+
+              </div>
+
+
+              <div class="creative-work__point">
+
+                <p class="creative-work__point-label">
+                  POINT
+                </p>
+
+                <p>
+                  商品パッケージの黄色を活かしながら、明るくカジュアルな配色でSNS上でも目に留まりやすいデザインに。商品名・キャンペーン内容・当選人数の情報に優先順位をつけています。
+                </p>
+
+              </div>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+
+      <!-- ========================================
+        WEB AD
+      ========================================= -->
+
+      <section class="creative-group">
+
+        <header class="creative-group__header">
+
+          <div>
+            <p class="creative-group__en">
+              02 / WEB ADVERTISING
+            </p>
+
+            <h4 class="creative-group__title">
+              Web広告バナー
+            </h4>
+          </div>
+
+          <p class="creative-group__lead">
+            広告関連業務で制作した、キャンペーン・番組宣伝用のバナーです。
+          </p>
+
+        </header>
+
+
+        <div class="creative-gallery">
+
+          <!-- AD 01 -->
+          <article class="creative-work">
+
+            <figure class="creative-work__image creative-work__image--wide">
+
+              <img
+                src="./assets/images/banner_ad_01.jpg"
+                alt="PPVキャンペーンWeb広告バナー"
+                loading="lazy"
+              >
+
+            </figure>
+
+
+            <div class="creative-work__body">
+
+              <div class="creative-work__meta">
+
+                <h5 class="creative-work__title">
+                  キャンペーンバナー
+                </h5>
+
+                <ul class="creative-work__tags">
+                  <li>Photoshop</li>
+                  <li>Web Advertising</li>
+                </ul>
+
+              </div>
+
+
+              <div class="creative-work__point">
+
+                <p class="creative-work__point-label">
+                  POINT
+                </p>
+
+                <p>
+                  限定キャンペーンの訴求力を高めるため、強い色味と光の表現で「派手さ」と勢いを演出。数字とキーワードを大きく配置し、キャンブル感のある力強い表現を意識しました。
+                </p>
+
+              </div>
+
+            </div>
+
+          </article>
+
+
+          <!-- AD 02 -->
+          <article class="creative-work">
+
+            <figure class="creative-work__image creative-work__image--wide">
+
+              <img
+                src="./assets/images/banner_ad_02.jpg"
+                alt="中国ドラマ放送告知Web広告バナー"
+                loading="lazy"
+              >
+
+            </figure>
+
+
+            <div class="creative-work__body">
+
+              <div class="creative-work__meta">
+
+                <h5 class="creative-work__title">
+                  中国ドラマ宣伝バナー
+                </h5>
+
+                <ul class="creative-work__tags">
+                  <li>Photoshop</li>
+                  <li>Web Advertising</li>
+                </ul>
+
+              </div>
+
+
+              <div class="creative-work__point">
+
+                <p class="creative-work__point-label">
+                  POINT
+                </p>
+
+                <p>
+                  写真が華やかな分、テキスト配置や配色で全体の調和を意識。タイトル・放送日時・放送局の順に情報が自然に入るよう、視線誘導と余白に配慮しました。
+                </p>
+
+              </div>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+
+      <!-- 注意書き -->
+      <p class="creative-detail__notice">
+        ※在籍企業で実務として制作したクリエイティブです。掲載物・商品・番組等の権利は各権利者に帰属します。
+      </p>
+
+    </div>
+
+  </div>
+
+</article>
 
     </div>
 
@@ -352,8 +917,7 @@
     </h3>
 
     <p class="works-category-heading__text">
-      デザイン・コーディングのスキルを活かして制作した
-      ポートフォリオ用の架空サイトです。
+      デザイン・コーディングのスキルを活かして制作したポートフォリオ用の架空サイトです。
     </p>
   </div>
 
@@ -411,12 +975,7 @@
 
 
       <p class="personal-project__description">
-        地域密着型の歯科医院を想定し、
-        「清潔感・安心感・上品さ」をコンセプトに制作した
-        架空Webサイトです。
-        デザインカンプの作成からHTML・CSS・JavaScriptによる
-        コーディング、レスポンシブ対応、
-        GitHub Pagesでの公開まで一貫して行いました。
+        地域密着型の歯科医院を想定し、「清潔感・安心感・上品さ」をコンセプトに制作した架空Webサイトです。デザインカンプの作成からHTML・CSS・JavaScriptによるコーディング、レスポンシブ対応、GitHub Pagesでの公開まで一貫して行いました。
       </p>
 
 
@@ -426,8 +985,7 @@
         <div>
           <dt>Concept</dt>
           <dd>
-            清潔感・安心感・上品さを意識し、
-            ホワイト・ベージュ・ゴールドを基調にデザイン
+            清潔感・安心感・上品さを意識し、ホワイト・ベージュ・ゴールドを基調にデザイン
           </dd>
         </div>
 
@@ -482,16 +1040,6 @@
           <span aria-hidden="true">↗</span>
         </a>
 
-        <a
-          class="personal-project__button"
-          href="https://github.com/mana-portfolio/lumiere-dental-clinic"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span>VIEW CODE</span>
-          <span aria-hidden="true">↗</span>
-        </a>
-
       </div>
 
 
@@ -511,7 +1059,18 @@
 
 <!-- Skills & Experience -->
 <section id="skills" class="section section--dark skills-section">
-  <div class="container">
+
+  <span
+    class="skills-section__decor skills-section__decor--01"
+    aria-hidden="true"
+  ></span>
+
+  <span
+    class="skills-section__decor skills-section__decor--02"
+    aria-hidden="true"
+  ></span>
+
+  <div class="container skills-section__inner">
 
     <div class="section-header section-header--light">
       <div>
@@ -526,10 +1085,7 @@
 
     <div class="skills-intro">
       <p class="skills-intro__lead">
-        Webサイトの
-        <span class="marker">構成・本文作成</span>
-        から、デザイン、コーディング、
-        WordPressへの実装、公開後の運用まで経験しています。
+        Webサイトの<span class="marker">構成・本文作成</span>から、<br>デザイン、コーディング、WordPressへの実装、公開後の運用まで経験しています。
       </p>
 
       <p class="skills-intro__text">
@@ -554,11 +1110,7 @@
           </h3>
 
           <p class="capability-card__text">
-            サイト全体のページ構成や本文作成から、
-            Figmaを使用したデザインカンプ作成、
-            <strong>HTML・CSSによるコーディング</strong>、
-            レスポンシブ対応、修正、公開まで
-            一連の制作工程を経験しています。
+            サイト全体のページ構成や本文作成から、Figmaを使用したデザインカンプ作成、<span class="marker">HTML・CSSによるコーディング</span>、レスポンシブ対応、修正、公開まで一連の制作工程を経験しています。
           </p>
 
           <ul class="capability-card__keywords">
@@ -584,15 +1136,11 @@
           </h3>
 
           <p class="capability-card__text">
-            WordPressを使用したWebサイト制作・更新を経験しています。
-            ノーコードでの制作だけではなく、
-            <span class="marker">WordPress上でコードを使用</span>
-            してページを構築・調整していました。
+            WordPressを使用したWebサイト制作・更新を経験しています。ノーコードでの制作だけではなく、<span class="marker">WordPress上でコードを使用</span>してページを構築・調整していました。
           </p>
 
           <p class="capability-card__note">
-            記事投稿、固定ページ作成、画像・リンク設定、
-            公開前確認に加え、Brizyなどのページビルダーも操作できます。
+            記事投稿、固定ページ作成、画像・リンク設定、公開前確認に加え、Brizyなどのページビルダーも操作できます。
           </p>
         </div>
       </article>
@@ -611,16 +1159,11 @@
           </h3>
 
           <p class="capability-card__text">
-            Figmaを使用したPC・スマートフォン版の
-            デザインカンプ作成に対応できます。
-            PhotoshopやCanvaを使用した
-            <strong>バナー制作、画像加工、文字入れ、リサイズ</strong>
-            も経験しています。
+            Figmaを使用したPC・スマートフォン版のデザインカンプ作成に対応できます。PhotoshopやCanvaを使用した<span class="marker">バナー制作、画像加工、文字入れ、リサイズ</span>も経験しています。
           </p>
 
           <p class="capability-card__note">
-            見た目だけでなく、情報の優先順位や
-            文字の視認性を意識して制作しています。
+            見た目だけでなく、情報の優先順位や文字の視認性を意識して制作しています。
           </p>
         </div>
       </article>
@@ -639,19 +1182,11 @@
           </h3>
 
           <p class="capability-card__text">
-            Webサイト運用の一環として、
-            SEOを意識したコラムやページコンテンツを
-            <span class="marker">月15件程度</span>
-            制作・投稿していました。
+            Webサイト運用の一環として、SEOを意識したコラムやページコンテンツを<span class="marker">月15件程度</span>制作・投稿していました。
           </p>
 
           <p class="capability-card__text">
-            医院が強化したい診療科目や検索順位を確認し、
-            GRCやAhrefsを使用して
-            キーワード順位、検索ボリューム、
-            ロングテールキーワードを調査。
-            テーマ選定、見出し構成、本文作成、
-            WordPressへの投稿まで一貫して対応しました。
+            医院が強化したい診療科目や検索順位を確認し、GRCやAhrefsを使用してキーワード順位、検索ボリューム、ロングテールキーワードを調査。テーマ選定、見出し構成、本文作成、WordPressへの投稿まで一貫して対応しました。
           </p>
         </div>
       </article>
@@ -670,14 +1205,11 @@
           </h3>
 
           <p class="capability-card__text">
-            Google Search ConsoleやGA4を使用し、
-            検索状況やアクセスデータを確認した経験があります。
+            Google Search ConsoleやGA4を使用し、検索状況やアクセスデータを確認した経験があります。
           </p>
 
           <p class="capability-card__note">
-            順位が伸びていないキーワードや
-            改善が必要なページを調査し、
-            次回のコンテンツ企画や既存ページの改善に活用しました。
+            順位が伸びていないキーワードや改善が必要なページを調査し、次回のコンテンツ企画や既存ページの改善に活用しました。
           </p>
         </div>
       </article>
@@ -696,15 +1228,12 @@
           </h3>
 
           <p class="capability-card__text">
-            生成AIを、ページ構成案、見出し・本文案、
-            デザインの方向性検討、画像素材作成、
-            <span class="marker">HTML・CSSのコーディング補助</span>
+            生成AIを、ページ構成案、見出し・本文案、デザインの方向性検討、画像素材作成、<span class="marker">HTML・CSSのコーディング補助</span>
             に活用していました。
           </p>
 
           <p class="capability-card__note">
-            出力をそのまま使用せず、目的やサイト全体の構成に合わせて
-            内容を調整し、表示や文章を確認したうえで実装しています。
+            出力をそのまま使用せず、目的やサイト全体の構成に合わせて内容を調整し、表示や文章を確認したうえで実装しています。
           </p>
         </div>
       </article>
@@ -723,13 +1252,11 @@
           </h3>
 
           <p class="capability-card__text">
-            Excel、Word、PowerPointを使用した
-            資料作成、情報整理、文書作成に対応できます。
+            Excel、Word、PowerPointを使用した資料作成、情報整理、文書作成に対応できます。
           </p>
 
           <p class="capability-card__note">
-            Web制作・運用業務でも、修正内容や進行状況を整理し、
-            抜け漏れなく対応することを意識しています。
+            Web制作・運用業務でも、修正内容や進行状況を整理し、抜け漏れなく対応することを意識しています。
           </p>
         </div>
       </article>
@@ -748,22 +1275,15 @@
     </h3>
 
     <p class="capability-card__text">
-      自社ECサイトのXアカウント運用において、
-      <span class="marker">
-        販促投稿の企画から投稿、効果測定まで
-      </span>
-      担当しました。
+      自社ECサイトのXアカウント運用において、<span class="marker">販促投稿の企画から投稿、効果測定まで</span>担当しました。
     </p>
 
     <p class="capability-card__text">
-      ブランドの雰囲気を意識した投稿文の作成、
-      Canvaを使用したバナー画像の制作、
-      プレゼントキャンペーンの実施などを経験しています。
+      ブランドの雰囲気を意識した投稿文の作成、Canvaを使用したバナー画像の制作、プレゼントキャンペーンの実施などを経験しています。
     </p>
 
     <p class="capability-card__note">
-      投稿後はエンゲージメントを計測し、
-      結果をまとめた報告資料も作成していました。
+      投稿後はエンゲージメントを計測し、結果をまとめた報告資料も作成していました。
     </p>
 
     <ul class="capability-card__keywords">
@@ -788,8 +1308,7 @@
         </h3>
 
         <p class="tools-area__description">
-          制作・運用・分析など、業務の目的に合わせて
-          複数のツールを使用してきました。
+          制作・運用・分析など、業務の目的に合わせて複数のツールを使用してきました。
         </p>
       </div>
 
@@ -829,7 +1348,6 @@
           <ul class="tool-group__list">
             <li>Google Search Console</li>
             <li>Google Analytics 4</li>
-            <li>GRC</li>
             <li>Ahrefs</li>
           </ul>
         </div>
@@ -860,34 +1378,270 @@
       </div>
     </div>
 
+    <!-- 保有資格 -->
+<div class="certifications-area">
+
+  <div class="certifications-area__heading">
+    <p class="certifications-area__en">
+      Certifications
+    </p>
+
+    <h3 class="certifications-area__title">
+      保有資格
+    </h3>
+
+    <p class="certifications-area__description">
+      Web制作・デザインに加え、Officeソフトを使用した事務・資料作成に関する資格を取得しています。
+    </p>
+  </div>
+
+
+  <ul class="certification-list">
+
+    <li class="certification-item">
+      <span class="certification-item__number">
+        01
+      </span>
+
+      <div class="certification-item__content">
+        <p class="certification-item__category">
+          Design
+        </p>
+
+        <p class="certification-item__name">
+          Photoshop®クリエイター能力認定試験
+          <strong>スタンダード</strong>
+        </p>
+
+        <p class="certification-item__date">
+          2024.02
+        </p>
+      </div>
+    </li>
+
+
+    <li class="certification-item">
+      <span class="certification-item__number">
+        02
+      </span>
+
+      <div class="certification-item__content">
+        <p class="certification-item__category">
+          Microsoft Office
+        </p>
+
+        <p class="certification-item__name">
+          MOS Excel 365 Expert /
+          Word 365 Expert
+        </p>
+
+        <p class="certification-item__date">
+          2025.03
+        </p>
+      </div>
+    </li>
+
+
+    <li class="certification-item">
+      <span class="certification-item__number">
+        03
+      </span>
+
+      <div class="certification-item__content">
+        <p class="certification-item__category">
+          Microsoft Office
+        </p>
+
+        <p class="certification-item__name">
+          MOS PowerPoint 365
+        </p>
+
+        <p class="certification-item__date">
+          2025.03
+        </p>
+      </div>
+    </li>
+
+
+    <li class="certification-item">
+      <span class="certification-item__number">
+        04
+      </span>
+
+      <div class="certification-item__content">
+        <p class="certification-item__category">
+          Web
+        </p>
+
+        <p class="certification-item__name">
+          Webクリエイター能力認定試験
+          <strong>スタンダード</strong>
+        </p>
+
+        <p class="certification-item__date">
+          2025.06
+        </p>
+      </div>
+    </li>
+
+  </ul>
+
+</div>
+
   </div>
 </section>
 
     <!-- Contact -->
-    <section id="contact" class="section section--contact">
-      <div class="container">
+    <section
+      id="contact"
+      class="section section--contact contact-section"
+    >
+      <div class="container contact-section__inner">
 
-        <div class="contact">
-          <p class="contact__number">05</p>
+        <span
+          class="contact-section__circle contact-section__circle--01"
+          aria-hidden="true"
+        ></span>
 
-          <p class="contact__en">
-            Contact
-          </p>
+        <span
+          class="contact-section__circle contact-section__circle--02"
+          aria-hidden="true"
+        ></span>
 
-          <h2 class="contact__title">
-            Thank you for viewing.
+        <div class="section-header contact-section__header">
+          <div>
+            <p class="section-header__number">05</p>
+            <p class="section-header__en">Contact</p>
+          </div>
+
+          <h2 class="section-header__title">
+            お問い合わせ
           </h2>
+        </div>
 
-          <p class="contact__text">
-            ポートフォリオをご覧いただき、ありがとうございます。
-          </p>
+        <div class="contact-layout">
 
-          <a
-            href="mailto:sample@example.com"
-            class="contact__mail"
-          >
-            sample@example.com
-          </a>
+          <div class="contact-copy">
+            <p class="contact-copy__label">
+              LET'S TALK
+            </p>
+
+            <h3 class="contact__title">
+              Thank you<br>
+              for viewing.
+            </h3>
+
+            <p class="contact__text">
+              ポートフォリオをご覧いただき、ありがとうございます。<br>採用・お仕事に関するご連絡は、右のフォームよりお願いいたします。
+            </p>
+
+            <div class="contact-copy__note">
+              <span class="contact-copy__note-number">
+                01
+              </span>
+
+              <p>
+                内容を確認後、必要に応じて折り返しご連絡いたします。
+              </p>
+            </div>
+          </div>
+
+
+          <div class="contact-form-card">
+
+
+            <form
+              class="contact-form"
+              action="https://formspree.io/f/mqergrvy"
+              method="POST"
+            >
+
+              <div class="contact-form__row">
+
+                <div class="contact-form__field">
+                  <label for="contact-name">
+                    お名前<span>Required</span>
+                  </label>
+
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    autocomplete="name"
+                    placeholder="山田 花子"
+                    required
+                  >
+                </div>
+
+                <div class="contact-form__field">
+                  <label for="contact-email">
+                    メールアドレス<span>Required</span>
+                  </label>
+
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    autocomplete="email"
+                    placeholder="example@email.com"
+                    required
+                  >
+                </div>
+
+              </div>
+
+
+              <div class="contact-form__field">
+                <label for="contact-category">
+                  お問い合わせ種別
+                </label>
+
+                <select
+                  id="contact-category"
+                  name="category"
+                >
+                  <option value="採用・お仕事について">
+                    採用・お仕事について
+                  </option>
+
+                  <option value="ポートフォリオについて">
+                    ポートフォリオについて
+                  </option>
+
+                  <option value="その他">
+                    その他
+                  </option>
+                </select>
+              </div>
+
+
+              <div class="contact-form__field">
+                <label for="contact-message">
+                  お問い合わせ内容<span>Required</span>
+                </label>
+
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  rows="7"
+                  placeholder="お問い合わせ内容をご入力ください。"
+                  required
+                ></textarea>
+              </div>
+
+
+              <button
+                class="contact-form__submit"
+                type="submit"
+              >
+                <span>SEND MESSAGE</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+
+            </form>
+
+          </div>
+
         </div>
 
       </div>
@@ -898,6 +1652,16 @@
   <footer class="footer">
     <div class="footer__inner">
       <p>Mana Portfolio</p>
+
+      <a
+        class="footer__back"
+        href="#"
+        aria-label="ページ上部へ戻る"
+      >
+        Back to top
+        <span aria-hidden="true">↑</span>
+      </a>
+
       <p>&copy; 2026</p>
     </div>
   </footer>
@@ -937,6 +1701,6 @@
     });
   });
 </script>
-
+<script src="./assets/js/main.js"></script>
 </body>
 </html>
